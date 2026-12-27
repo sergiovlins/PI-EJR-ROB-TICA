@@ -29,7 +29,7 @@ bash scripts/dast.sh
 bash scripts/dast.sh completo
 ```
 
-Os relatórios do SAST e do DAST ficam em `relatorios/`, que não vai para o Git. No GitHub, eles aparecem como artefatos da execução. O resultado do Trivy aparece no log.
+Os relatórios ficam em `relatorios/`, que não vai para o Git. No GitHub, eles aparecem como artefatos da execução. O [Jenkins](../devsecops/README.md) usa os mesmos scripts.
 
 ## Se o pipeline reprovar
 

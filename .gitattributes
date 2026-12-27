@@ -4,3 +4,5 @@
 *.tf  text eol=lf
 *.hcl text eol=lf
 *.tsv text eol=lf
+Jenkinsfile text eol=lf
+Dockerfile  text eol=lf

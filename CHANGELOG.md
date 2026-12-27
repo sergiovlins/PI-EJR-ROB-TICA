@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não publicado]
+
+### Adicionado
+
+- Pipeline DevSecOps no Jenkins, com Build, Testes, Security Scan e Relatório.
+- Imagem Docker do jogo.
+- Relatório do Trivy em arquivo e relatório único da execução.
+
 ## [1.0.1] - 2026-12-27
 
 ### Adicionado

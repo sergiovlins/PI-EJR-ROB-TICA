@@ -21,7 +21,9 @@ Abra <http://localhost:4173>. Para rodar os testes, use `npm test`.
 | `EJR GAME - Dist/` | Jogo já compilado. O código-fonte original não está neste repositório |
 | `docs/` | [Documentação](docs/README.md) |
 | `.github/` | Workflows, Dependabot e modelo de Pull Request |
-| `scripts/` | Servidor local, SAST, SCA, DAST e verificação de saúde |
+| `Jenkinsfile`, `jenkins/` | [Pipeline DevSecOps](docs/devsecops/README.md) e o [Jenkins da equipe](jenkins/README.md) |
+| `Dockerfile` | Imagem do jogo usada no Build do Jenkins |
+| `scripts/` | Build, relatório, servidor local, SAST, SCA, DAST e verificação de saúde |
 | `testes/` | Testes automáticos |
 | `infra/vercel/` | Terraform do projeto na Vercel |
 | `vercel.json` | Publicação e cabeçalhos de segurança |
