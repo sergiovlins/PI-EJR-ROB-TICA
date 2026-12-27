@@ -2,7 +2,7 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## [Não publicado]
+## [1.0.1] - 2026-12-27
 
 ### Adicionado
 
@@ -13,3 +13,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Workflows de homologação, produção Blue/Green e rollback, desligados até a configuração da Vercel.
 - Terraform do projeto na Vercel e Dependabot.
 - Documentação organizada em `docs/`.
+
+### Corrigido
+
+- A produção para antes de publicar quando não consegue guardar o endereço da Blue. A primeira publicação passa a ser indicada em uma opção do workflow.

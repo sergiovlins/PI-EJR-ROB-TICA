@@ -1,10 +1,12 @@
 {
   "name": "pi-ejr-robotica",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Jornada Maker, jogo educativo da EJR Robótica, com pipeline DevOps do Projeto Integrador",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node scripts/servidor-local.mjs",
     "test": "node --test testes/*.test.mjs"

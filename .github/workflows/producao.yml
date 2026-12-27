@@ -2,6 +2,11 @@ name: Produção (Blue/Green)
 
 on:
   workflow_dispatch:
+    inputs:
+      primeira_publicacao:
+        description: Primeira publicação (marque só se o site nunca foi ao ar)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,11 +44,9 @@ jobs:
           node-version: 24
       - name: Guardar o endereço da Blue
         id: blue
-        run: |
-          # Na primeira publicação ainda não existe Blue.
-          url="$(npx --yes "$VERCEL" inspect "$DOMINIO" --json --token "$VERCEL_TOKEN" | jq -r '.url // empty' || true)"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Blue: ${url:-nenhuma}" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PRIMEIRA_PUBLICACAO: ${{ inputs.primeira_publicacao }}
+        run: node scripts/guardar-blue.mjs
       - name: Subir a Green sem trocar o domínio
         id: green
         run: |
