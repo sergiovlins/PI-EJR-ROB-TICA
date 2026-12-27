@@ -1,0 +1,29 @@
+# Dependências e ferramentas
+node_modules/
+.vercel/
+
+# Segredos: nunca vão para o Git
+.env
+.env.*
+!.env.example
+
+# Terraform: o state pode conter segredos
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+
+# Relatórios dos scanners
+relatorios/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Material interno do projeto: não vai para o repositório público
+/privado/
+/docs/arquitetura/

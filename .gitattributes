@@ -1,0 +1,6 @@
+# Scripts rodam em Linux no GitHub Actions e precisam de LF.
+*.sh  text eol=lf
+*.yml text eol=lf
+*.tf  text eol=lf
+*.hcl text eol=lf
+*.tsv text eol=lf
