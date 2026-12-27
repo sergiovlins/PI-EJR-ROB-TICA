@@ -23,3 +23,7 @@ relatorios/
 Thumbs.db
 .idea/
 .vscode/
+
+# Material interno do projeto: não vai para o repositório público
+/privado/
+/docs/arquitetura/
