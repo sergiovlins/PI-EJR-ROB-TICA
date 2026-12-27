@@ -14,7 +14,11 @@ Cada merge em `develop` executa os testes e as análises. Se tudo passar, o jogo
 
 O workflow guarda o endereço da Blue, sobe a Green sem trocar o domínio, testa a Green, promove e confere o domínio. Se a promoção ou a conferência final falhar, ele volta para a Blue. Se a Green falhar antes disso, os usuários continuam na Blue.
 
-Na primeira publicação ainda não existe Blue, então não há versão anterior para restaurar.
+Se o workflow não conseguir consultar a Blue, ele para antes de publicar, e a versão atual continua no ar. Nesse caso, execute de novo.
+
+### Primeira publicação
+
+Marque **Primeira publicação** ao clicar em **Run workflow**. Ainda não existe Blue, então não há versão anterior para restaurar. Não marque essa opção depois que o site já tiver ido ao ar: ela dispensa o rollback automático quando a consulta falha.
 
 ## Voltar manualmente
 
