@@ -1,0 +1,54 @@
+name: Homologação
+
+on:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homologacao
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    uses: ./.github/workflows/ci.yml
+
+  publicar:
+    name: Publicar e analisar
+    needs: verificar
+    # Fica desligado até a Vercel ser configurada (docs/operacao/configuracao.md).
+    if: vars.VERCEL_ATIVO == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: homologacao
+    env:
+      VERCEL: vercel@69.10.0
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Publicar no Preview da Vercel
+        id: deploy
+        run: |
+          url="$(npx --yes "$VERCEL" deploy --yes --token "$VERCEL_TOKEN")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Homologação: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: DAST básico em homologação
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: bash scripts/dast.sh basico "$URL"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relatorio-dast-homologacao
+          path: relatorios/dast-*
+          retention-days: 14
