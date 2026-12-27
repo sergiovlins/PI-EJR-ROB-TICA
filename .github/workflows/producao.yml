@@ -1,0 +1,71 @@
+name: Produção (Blue/Green)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: producao
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  publicar:
+    name: Subir, testar e promover a Green
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && vars.VERCEL_ATIVO == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Cadastre revisores neste ambiente para exigir aprovação.
+    environment: producao
+    env:
+      VERCEL: vercel@69.10.0
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      DOMINIO: ${{ vars.DOMINIO_PRODUCAO }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Guardar o endereço da Blue
+        id: blue
+        run: |
+          # Na primeira publicação ainda não existe Blue.
+          url="$(npx --yes "$VERCEL" inspect "$DOMINIO" --json --token "$VERCEL_TOKEN" | jq -r '.url // empty' || true)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Blue: ${url:-nenhuma}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir a Green sem trocar o domínio
+        id: green
+        run: |
+          url="$(npx --yes "$VERCEL" deploy --prod --skip-domain --yes --token "$VERCEL_TOKEN")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Green: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Testar a Green
+        env:
+          URL: ${{ steps.green.outputs.url }}
+        run: bash scripts/verificar-site.sh "$URL"
+      - name: Trocar o tráfego para a Green
+        id: promover
+        env:
+          URL: ${{ steps.green.outputs.url }}
+        run: npx --yes "$VERCEL" promote "$URL" --yes --token "$VERCEL_TOKEN"
+      - name: Conferir o domínio
+        id: conferir
+        run: bash scripts/verificar-site.sh "https://$DOMINIO"
+      - name: Voltar para a Blue
+        if: failure() && steps.blue.outputs.url != '' && (steps.promover.outcome == 'failure' || steps.conferir.outcome == 'failure')
+        env:
+          URL: ${{ steps.blue.outputs.url }}
+        run: |
+          npx --yes "$VERCEL" rollback "$URL" --yes --token "$VERCEL_TOKEN"
+          echo "Rollback feito para $URL" >> "$GITHUB_STEP_SUMMARY"

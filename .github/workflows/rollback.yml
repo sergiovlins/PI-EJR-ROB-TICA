@@ -1,0 +1,36 @@
+name: Rollback da produção
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Endereço do deploy que deve voltar ao ar (aparece no resumo da publicação)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: producao
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Voltar versão
+    if: github.ref == 'refs/heads/main' && vars.VERCEL_ATIVO == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: producao
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      DEPLOY: ${{ inputs.deploy }}
+      DOMINIO: ${{ vars.DOMINIO_PRODUCAO }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npx --yes vercel@69.10.0 rollback "$DEPLOY" --yes --token "$VERCEL_TOKEN"
+      - run: bash scripts/verificar-site.sh "https://$DOMINIO"
