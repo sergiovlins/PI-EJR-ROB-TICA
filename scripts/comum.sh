@@ -6,6 +6,18 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export MSYS_NO_PATHCONV=1
 RAIZ="$(pwd -W 2>/dev/null || pwd)"
 
+# Uso: montar <pasta do projeto, ou vazio para a raiz> <destino> [ro]
+# Define MONTAGEM. No Jenkins, o projeto fica em um volume do Docker (JENKINS_VOLUME),
+# e um caminho do contêiner não existiria no computador.
+montar() {
+  local origem="$RAIZ${1:+/$1}"
+  if [[ -n "${JENKINS_VOLUME:-}" ]]; then
+    MONTAGEM=(--mount "type=volume,src=$JENKINS_VOLUME,volume-subpath=${origem#"$JENKINS_HOME"/},dst=$2${3:+,readonly}")
+  else
+    MONTAGEM=(-v "$origem:$2${3:+:ro}")
+  fi
+}
+
 # Os contêineres gravam com outro usuário no Linux.
 mkdir -p relatorios
 chmod 777 relatorios

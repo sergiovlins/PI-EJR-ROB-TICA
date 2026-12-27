@@ -1,0 +1,23 @@
+# Jenkins da atividade. Uso: docker compose -f jenkins/compose.yml up -d --build
+name: pi-ejr-jenkins
+
+services:
+  jenkins:
+    build: .
+    ports:
+      # Só este computador acessa. O Jenkins controla o Docker: não abra para a rede.
+      - "127.0.0.1:8080:8080"
+    # Grupo dono do docker.sock: 0 no Docker Desktop; no Linux, use o do grupo docker.
+    group_add: ["${DOCKER_GID:-0}"]
+    environment:
+      JENKINS_SENHA: ${JENKINS_SENHA:?Crie jenkins/.env a partir de jenkins/.env.example}
+      REPOSITORIO: ${REPOSITORIO:-https://github.com/sergiovlins/PI-EJR-ROB-TICA.git}
+      # Os scanners montam a pasta do projeto a partir deste volume.
+      JENKINS_VOLUME: pi-ejr-jenkins-dados
+    volumes:
+      - jenkins-dados:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  jenkins-dados:
+    name: pi-ejr-jenkins-dados

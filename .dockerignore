@@ -1,0 +1,6 @@
+# Só entra na imagem o que o jogo precisa para rodar.
+*
+!vercel.json
+!package.json
+!scripts/servidor-local.mjs
+!EJR GAME - Dist

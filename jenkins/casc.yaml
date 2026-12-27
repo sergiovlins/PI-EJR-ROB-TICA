@@ -1,0 +1,32 @@
+# Configuração do Jenkins como código: nada é criado à mão na interface.
+jenkins:
+  systemMessage: "PI EJR Robótica: pipeline DevSecOps"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: equipe
+          password: "${JENKINS_SENHA}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: true
+unclassified:
+  location:
+    url: http://localhost:8080/
+jobs:
+  - script: |
+      multibranchPipelineJob('pi-ejr-robotica') {
+        displayName('PI EJR Robótica')
+        description('Executa o Jenkinsfile de cada branch do repositório do PI.')
+        branchSources {
+          git {
+            id('pi-ejr-robotica')
+            remote('${REPOSITORIO}')
+            includes('main develop feature/* release/* hotfix/*')
+          }
+        }
+        triggers {
+          periodicFolderTrigger { interval('15m') }
+        }
+      }

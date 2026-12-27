@@ -3,7 +3,8 @@
 # O Phaser compilado fica de fora: é biblioteca de terceiros e estoura o tempo.
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
 
-docker run --rm -v "$RAIZ:/src" -w /src \
+montar "" /src
+docker run --rm "${MONTAGEM[@]}" -w /src \
   -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
   "$IMAGEM_SEMGREP" semgrep scan \
   --config p/javascript --config p/security-audit --config p/secrets \
@@ -14,7 +15,8 @@ docker run --rm -v "$RAIZ:/src" -w /src \
   --json-output relatorios/sast.json --text-output relatorios/sast.txt \
   .
 
-docker run --rm -i --entrypoint python3 -v "$RAIZ/relatorios:/r:ro" "$IMAGEM_SEMGREP" - <<'PY'
+montar relatorios /r ro
+docker run --rm -i --entrypoint python3 "${MONTAGEM[@]}" "$IMAGEM_SEMGREP" - <<'PY'
 import json, sys
 dados = json.load(open("/r/sast.json"))
 graves = [r for r in dados["results"] if r["extra"]["severity"] == "ERROR"]

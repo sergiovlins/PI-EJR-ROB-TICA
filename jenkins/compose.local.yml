@@ -1,0 +1,15 @@
+# Opcional: lê os commits deste computador, para testar antes do push.
+# Monta só a pasta .git, somente leitura.
+services:
+  jenkins:
+    environment:
+      REPOSITORIO: file:///repositorio.git
+      JAVA_OPTS: >-
+        -Djenkins.install.runSetupWizard=false
+        -Duser.timezone=America/Sao_Paulo
+        -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /repositorio.git
+    volumes:
+      - ../.git:/repositorio.git:ro

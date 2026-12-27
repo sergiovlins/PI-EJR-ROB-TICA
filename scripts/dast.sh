@@ -8,6 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
 
 MODO="${1:-basico}"
 ALVO="${2:-}"
+REDE=(--add-host host.docker.internal:host-gateway)
 
 case "$MODO" in
   basico) SCRIPT=zap-baseline.py ;;
@@ -36,6 +37,11 @@ if [[ -z "$ALVO" ]]; then
   kill -0 "$SERVIDOR"
   curl -fsS http://127.0.0.1:4173/ >/dev/null
   ALVO=http://host.docker.internal:4173/
+  # No Jenkins, o jogo roda no contêiner do Jenkins; o ZAP entra na rede dele.
+  if [[ -n "${JENKINS_VOLUME:-}" ]]; then
+    REDE=(--network "container:$HOSTNAME")
+    ALVO=http://127.0.0.1:4173/
+  fi
 fi
 
 OPCOES=()
@@ -49,8 +55,8 @@ cp .zap/regras.tsv relatorios/regras.tsv
 
 # Códigos do ZAP: 0 limpo, 1 regra FAIL, 2 só avisos, 3 erro. Avisos não reprovam.
 STATUS=0
-docker run --rm --add-host host.docker.internal:host-gateway \
-  -v "$RAIZ/relatorios:/zap/wrk:rw" "$IMAGEM_ZAP" "$SCRIPT" \
+montar relatorios /zap/wrk
+docker run --rm "${REDE[@]}" "${MONTAGEM[@]}" "$IMAGEM_ZAP" "$SCRIPT" \
   -t "$ALVO" -c regras.tsv -j -m 2 \
   -r "dast-$MODO.html" -J "dast-$MODO.json" ${OPCOES[@]+"${OPCOES[@]}"} || STATUS=$?
 
