@@ -15,7 +15,7 @@ pipeline {
     stage('Checkout') {
       steps {
         deleteDir()
-        checkout scm
+        script { env.GIT_COMMIT = checkout(scm).GIT_COMMIT }
         sh 'mkdir -p relatorios && git log -1 --format="Commit %h: %s"'
       }
     }
