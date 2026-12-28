@@ -25,7 +25,7 @@ Para o Jenkins ler os commits deste computador em vez do GitHub:
 docker compose -f jenkins/compose.yml -f jenkins/compose.local.yml up -d --build
 ```
 
-Rode o comando da seção anterior para voltar ao GitHub.
+Para voltar ao GitHub, rode o comando da seção anterior quando não houver execução em andamento. Reiniciar o Jenkins no meio de uma execução faz as análises falharem.
 
 ## Desligar
 
