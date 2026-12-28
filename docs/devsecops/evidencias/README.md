@@ -4,7 +4,7 @@ Execuções de 27/12/2026 no Jenkins 2.580.3, em um computador da equipe.
 
 | Execução | Origem | Commit | Resultado | Registros |
 |---|---|---|---|---|
-| `feature/jenkins` nº 4 | GitHub | `456e28c` | Aprovada | [Resumo](aprovada/resumo.png), [etapas](aprovada/etapas.png), [relatório](aprovada/relatorio.md) e [log](aprovada/log.txt) |
+| `feature/jenkins` nº 6 | GitHub | `de5c1b1` | Aprovada | [Resumo](aprovada/resumo.png), [etapas](aprovada/etapas.png), [relatório](aprovada/relatorio.md) e [log](aprovada/log.txt) |
 | `feature/teste-bloqueio` nº 1 | [Commits locais](../../../jenkins/README.md#testar-antes-do-push) | `c16d7eb` | Reprovada, como esperado | [Etapas](reprovada/etapas.png), [relatório](reprovada/relatorio.md) e [log](reprovada/log.txt) |
 
 ## O que cada uma mostra

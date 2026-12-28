@@ -1,4 +1,4 @@
-Started by user equipe
+Branch indexing
  > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-785dcb3c286ebbe437e8d33d507d4d2f/.git # timeout=10
 Setting origin to https://github.com/sergiovlins/PI-EJR-ROB-TICA.git
  > git config remote.origin.url https://github.com/sergiovlins/PI-EJR-ROB-TICA.git # timeout=10
@@ -12,7 +12,7 @@ Seen branch in repository origin/develop
 Seen branch in repository origin/feature/jenkins
 Seen branch in repository origin/main
 Seen 3 remote branches
-Obtained Jenkinsfile from 456e28cc8f31ff5bf65f7d4948ffab671666a893
+Obtained Jenkinsfile from de5c1b109640fce76efee6290566c31edd4bd626
 [Pipeline] Start of Pipeline
 [Pipeline] node
 Running on Jenkins in /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkins
@@ -20,7 +20,7 @@ Running on Jenkins in /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkin
 [Pipeline] timestamps
 [Pipeline] {
 [Pipeline] timeout
-[2026-12-28T01:15:20.719Z] Timeout set to expire in 1 hr 0 min
+[2026-12-28T01:42:25.944Z] Timeout set to expire in 1 hr 0 min
 [Pipeline] {
 [Pipeline] stage
 [Pipeline] { (Checkout)
@@ -28,30 +28,31 @@ Running on Jenkins in /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkin
 [Pipeline] script
 [Pipeline] {
 [Pipeline] checkout
-[2026-12-28T01:15:25.778Z] The recommended git tool is: git
-[2026-12-28T01:15:25.778Z] No credentials specified
-[2026-12-28T01:15:25.780Z] Cloning the remote Git repository
-[2026-12-28T01:15:25.783Z] Cloning with configured refspecs honoured and without tags
-[2026-12-28T01:15:25.783Z] Cloning repository https://github.com/sergiovlins/PI-EJR-ROB-TICA.git
-[2026-12-28T01:15:25.784Z]  > git init /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkins # timeout=10
-[2026-12-28T01:15:25.924Z] Fetching upstream changes from https://github.com/sergiovlins/PI-EJR-ROB-TICA.git
-[2026-12-28T01:15:25.925Z]  > git --version # timeout=10
-[2026-12-28T01:15:25.933Z]  > git --version # 'git version 2.47.3'
-[2026-12-28T01:15:25.933Z]  > git fetch --no-tags --force --progress -- https://github.com/sergiovlins/PI-EJR-ROB-TICA.git +refs/heads/*:refs/remotes/origin/* # timeout=10
-[2026-12-28T01:15:29.409Z]  > git config remote.origin.url https://github.com/sergiovlins/PI-EJR-ROB-TICA.git # timeout=10
-[2026-12-28T01:15:29.419Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
-[2026-12-28T01:15:29.434Z] Avoid second fetch
-[2026-12-28T01:15:29.439Z] Checking out Revision 456e28cc8f31ff5bf65f7d4948ffab671666a893 (feature/jenkins)
-[2026-12-28T01:15:29.443Z]  > git config core.sparsecheckout # timeout=10
-[2026-12-28T01:15:29.456Z]  > git checkout -f 456e28cc8f31ff5bf65f7d4948ffab671666a893 # timeout=10
-[2026-12-28T01:15:29.615Z] Commit message: "docs: guarda as evidências da pipeline no Jenkins"
-[2026-12-28T01:15:29.618Z] First time build. Skipping changelog.
+[2026-12-28T01:42:26.966Z] The recommended git tool is: git
+[2026-12-28T01:42:26.967Z] No credentials specified
+[2026-12-28T01:42:26.967Z] Cloning the remote Git repository
+[2026-12-28T01:42:26.967Z] Cloning with configured refspecs honoured and without tags
+[2026-12-28T01:42:26.967Z] Cloning repository https://github.com/sergiovlins/PI-EJR-ROB-TICA.git
+[2026-12-28T01:42:26.968Z]  > git init /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkins # timeout=10
+[2026-12-28T01:42:27.076Z] Fetching upstream changes from https://github.com/sergiovlins/PI-EJR-ROB-TICA.git
+[2026-12-28T01:42:27.076Z]  > git --version # timeout=10
+[2026-12-28T01:42:27.147Z]  > git --version # 'git version 2.47.3'
+[2026-12-28T01:42:27.148Z]  > git fetch --no-tags --force --progress -- https://github.com/sergiovlins/PI-EJR-ROB-TICA.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T01:42:30.156Z]  > git config remote.origin.url https://github.com/sergiovlins/PI-EJR-ROB-TICA.git # timeout=10
+[2026-12-28T01:42:30.166Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T01:42:30.184Z] Avoid second fetch
+[2026-12-28T01:42:30.185Z] Checking out Revision de5c1b109640fce76efee6290566c31edd4bd626 (feature/jenkins)
+[2026-12-28T01:42:30.185Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-28T01:42:30.195Z]  > git checkout -f de5c1b109640fce76efee6290566c31edd4bd626 # timeout=10
+[2026-12-28T01:42:30.377Z] Commit message: "docs: inclui a evidência da execução que leu o GitHub"
+[2026-12-28T01:42:30.378Z]  > git rev-list --no-walk 91423dfdf02deea1c31326269f530ad7ce606887 # timeout=10
+[2026-12-28T01:42:30.389Z] First time build. Skipping changelog.
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] sh
-[2026-12-28T01:15:33.827Z] + mkdir -p relatorios
-[2026-12-28T01:15:33.827Z] + git log -1 --format=Commit %h: %s
-[2026-12-28T01:15:33.827Z] Commit 456e28c: docs: guarda as evidências da pipeline no Jenkins
+[2026-12-28T01:42:30.986Z] + mkdir -p relatorios
+[2026-12-28T01:42:30.986Z] + git log -1 --format=Commit %h: %s
+[2026-12-28T01:42:30.986Z] Commit de5c1b1: docs: inclui a evidência da execução que leu o GitHub
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
@@ -59,55 +60,56 @@ Running on Jenkins in /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkin
 [Pipeline] catchError
 [Pipeline] {
 [Pipeline] sh
-[2026-12-28T01:15:38.788Z] + bash scripts/build.sh
-[2026-12-28T01:15:40.133Z] #0 building with "default" instance using docker driver
-[2026-12-28T01:15:40.133Z]
-[2026-12-28T01:15:40.133Z] #1 [internal] load build definition from Dockerfile
-[2026-12-28T01:15:40.133Z] #1 transferring dockerfile:
-[2026-12-28T01:15:40.384Z] #1 transferring dockerfile: 791B 0.0s done
-[2026-12-28T01:15:40.384Z] #1 DONE 0.5s
-[2026-12-28T01:15:40.635Z]
-[2026-12-28T01:15:40.635Z] #2 [internal] load metadata for docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
-[2026-12-28T01:15:43.128Z] #2 DONE 2.4s
-[2026-12-28T01:15:43.128Z]
-[2026-12-28T01:15:43.128Z] #3 [internal] load build context
-[2026-12-28T01:15:43.379Z] #3 transferring context:
-[2026-12-28T01:15:45.254Z] #3 ...
-[2026-12-28T01:15:45.254Z]
-[2026-12-28T01:15:45.254Z] #4 [1/5] FROM docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
-[2026-12-28T01:15:45.254Z] #4 resolve docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 1.5s done
-[2026-12-28T01:15:45.254Z] #4 DONE 1.8s
-[2026-12-28T01:15:45.254Z]
-[2026-12-28T01:15:45.254Z] #3 [internal] load build context
-[2026-12-28T01:15:45.547Z] #3 transferring context: 9.03MB 2.0s done
-[2026-12-28T01:15:47.121Z] #3 DONE 3.9s
-[2026-12-28T01:15:47.122Z]
-[2026-12-28T01:15:47.122Z] #5 [4/5] COPY scripts/servidor-local.mjs scripts/
-[2026-12-28T01:15:47.122Z] #5 CACHED
-[2026-12-28T01:15:47.122Z]
-[2026-12-28T01:15:47.122Z] #6 [2/5] WORKDIR /app
-[2026-12-28T01:15:47.122Z] #6 CACHED
-[2026-12-28T01:15:47.122Z]
-[2026-12-28T01:15:47.122Z] #7 [3/5] COPY vercel.json package.json ./
-[2026-12-28T01:15:47.122Z] #7 CACHED
-[2026-12-28T01:15:47.122Z]
-[2026-12-28T01:15:47.122Z] #8 [5/5] COPY [EJR GAME - Dist/, EJR GAME - Dist/]
-[2026-12-28T01:15:47.122Z] #8 CACHED
-[2026-12-28T01:15:47.673Z]
-[2026-12-28T01:15:47.673Z] #9 exporting to image
-[2026-12-28T01:15:47.673Z] #9 exporting layers done
-[2026-12-28T01:15:47.673Z] #9 exporting manifest sha256:ca62eff82d51960854b06422431770510ea824981d427baf8d61e6617b1404a3 0.0s done
-[2026-12-28T01:15:47.673Z] #9 exporting config sha256:bdd659fbd54c90978a718a8f5641f58a9fcc9eb5451e03ba4efcdaba6a60632e 0.1s done
-[2026-12-28T01:15:49.018Z] #9 exporting attestation manifest sha256:727b2b78d58fcdbcf40819134b0dcabe846a6ba652be87eebc7960c03bd3e29a
-[2026-12-28T01:15:50.363Z] #9 exporting attestation manifest sha256:727b2b78d58fcdbcf40819134b0dcabe846a6ba652be87eebc7960c03bd3e29a 1.6s done
-[2026-12-28T01:15:50.363Z] #9 exporting manifest list sha256:a7349ed46d9198137335a086dca0ea687071c1287ba2c960f9fbcf3a56910d11
-[2026-12-28T01:15:51.276Z] #9 exporting manifest list sha256:a7349ed46d9198137335a086dca0ea687071c1287ba2c960f9fbcf3a56910d11 1.0s done
-[2026-12-28T01:15:51.527Z] #9 naming to docker.io/library/ejr-jogo:verificacao 0.1s done
-[2026-12-28T01:15:51.528Z] #9 unpacking to docker.io/library/ejr-jogo:verificacao
-[2026-12-28T01:15:51.528Z] #9 unpacking to docker.io/library/ejr-jogo:verificacao 0.3s done
-[2026-12-28T01:15:51.779Z] #9 DONE 4.1s
-[2026-12-28T01:15:59.808Z] Saúde do contêiner: healthy
-[2026-12-28T01:15:59.808Z] Imagem ejr-jogo:verificacao pronta: 70411407 bytes, sha256:a7349ed46d9198137335a086dca0ea687071c1287ba2c960f9fbcf3a56910d11
+[2026-12-28T01:42:32.226Z] + bash scripts/build.sh
+[2026-12-28T01:42:33.139Z] #0 building with "default" instance using docker driver
+[2026-12-28T01:42:33.139Z]
+[2026-12-28T01:42:33.139Z] #1 [internal] load build definition from Dockerfile
+[2026-12-28T01:42:33.139Z] #1 transferring dockerfile: 791B 0.0s done
+[2026-12-28T01:42:33.139Z] #1 DONE 0.1s
+[2026-12-28T01:42:33.139Z]
+[2026-12-28T01:42:33.139Z] #2 [internal] load metadata for docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+[2026-12-28T01:42:33.139Z] #2 DONE 0.1s
+[2026-12-28T01:42:33.139Z]
+[2026-12-28T01:42:33.139Z] #3 [internal] load build context
+[2026-12-28T01:42:33.139Z] #3 transferring context: 368.52kB 0.1s
+[2026-12-28T01:42:33.139Z] #3 ...
+[2026-12-28T01:42:33.139Z]
+[2026-12-28T01:42:33.139Z] #4 [1/5] FROM docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+[2026-12-28T01:42:33.139Z] #4 resolve docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+[2026-12-28T01:42:33.139Z] #4 DONE 0.1s
+[2026-12-28T01:42:33.139Z]
+[2026-12-28T01:42:33.139Z] #3 [internal] load build context
+[2026-12-28T01:42:36.377Z] #3 transferring context: 9.03MB 2.9s done
+[2026-12-28T01:42:37.011Z] #3 DONE 4.0s
+[2026-12-28T01:42:37.011Z]
+[2026-12-28T01:42:37.011Z] #5 [2/5] WORKDIR /app
+[2026-12-28T01:42:37.011Z] #5 CACHED
+[2026-12-28T01:42:37.011Z]
+[2026-12-28T01:42:37.011Z] #6 [3/5] COPY vercel.json package.json ./
+[2026-12-28T01:42:37.011Z] #6 CACHED
+[2026-12-28T01:42:37.011Z]
+[2026-12-28T01:42:37.011Z] #7 [4/5] COPY scripts/servidor-local.mjs scripts/
+[2026-12-28T01:42:37.011Z] #7 CACHED
+[2026-12-28T01:42:37.011Z]
+[2026-12-28T01:42:37.011Z] #8 [5/5] COPY [EJR GAME - Dist/, EJR GAME - Dist/]
+[2026-12-28T01:42:37.011Z] #8 CACHED
+[2026-12-28T01:42:37.011Z]
+[2026-12-28T01:42:37.011Z] #9 exporting to image
+[2026-12-28T01:42:37.011Z] #9 exporting layers
+[2026-12-28T01:42:37.283Z] #9 exporting layers 0.0s done
+[2026-12-28T01:42:37.538Z] #9 exporting manifest sha256:ca62eff82d51960854b06422431770510ea824981d427baf8d61e6617b1404a3
+[2026-12-28T01:42:37.538Z] #9 exporting manifest sha256:ca62eff82d51960854b06422431770510ea824981d427baf8d61e6617b1404a3 done
+[2026-12-28T01:42:37.538Z] #9 exporting config sha256:bdd659fbd54c90978a718a8f5641f58a9fcc9eb5451e03ba4efcdaba6a60632e 0.0s done
+[2026-12-28T01:42:37.538Z] #9 exporting attestation manifest sha256:94ade3e5ceeaa824a6170833b2a22a0c1420d513765556fef993d72bf0a6ed49
+[2026-12-28T01:42:37.807Z] #9 exporting attestation manifest sha256:94ade3e5ceeaa824a6170833b2a22a0c1420d513765556fef993d72bf0a6ed49 0.2s done
+[2026-12-28T01:42:37.807Z] #9 exporting manifest list sha256:b2904c26877e2a70114668dcb54b49ffd68b33e9ab58076582110ad8ff1fc499
+[2026-12-28T01:42:38.062Z] #9 exporting manifest list sha256:b2904c26877e2a70114668dcb54b49ffd68b33e9ab58076582110ad8ff1fc499 0.2s done
+[2026-12-28T01:42:38.062Z] #9 naming to docker.io/library/ejr-jogo:verificacao
+[2026-12-28T01:42:38.062Z] #9 naming to docker.io/library/ejr-jogo:verificacao 0.0s done
+[2026-12-28T01:42:38.063Z] #9 unpacking to docker.io/library/ejr-jogo:verificacao 0.1s done
+[2026-12-28T01:42:38.314Z] #9 DONE 1.3s
+[2026-12-28T01:42:42.480Z] Saúde do contêiner: healthy
+[2026-12-28T01:42:42.731Z] Imagem ejr-jogo:verificacao pronta: 70411407 bytes, sha256:b2904c26877e2a70114668dcb54b49ffd68b33e9ab58076582110ad8ff1fc499
 [Pipeline] }
 [Pipeline] // catchError
 [Pipeline] }
@@ -117,32 +119,32 @@ Running on Jenkins in /var/jenkins_home/workspace/pi-ejr-robotica_feature_jenkin
 [Pipeline] catchError
 [Pipeline] {
 [Pipeline] sh
-[2026-12-28T01:16:10.405Z] + node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=relatorios/testes.xml testes/guardar-blue.test.mjs testes/jogo.test.mjs testes/relatorio.test.mjs
-[2026-12-28T01:16:10.656Z] ✔ guarda o endereço da Blue (4.90166ms)
-[2026-12-28T01:16:10.656Z] ✔ consulta com erro impede a publicação (0.832102ms)
-[2026-12-28T01:16:10.656Z] ✔ resposta sem endereço válido impede a publicação (8.476375ms)
-[2026-12-28T01:16:10.656Z] ✔ primeira publicação só passa quando não há versão no ar (0.551564ms)
-[2026-12-28T01:16:10.656Z] ✔ index.html só aponta para arquivos que existem (5.139376ms)
-[2026-12-28T01:16:10.656Z] ✔ ícones do manifest existem (0.838453ms)
-[2026-12-28T01:16:10.656Z] ✔ service worker só guarda arquivos que existem (5.510582ms)
-[2026-12-28T01:16:10.656Z] ✔ página inicial responde com os cabeçalhos de segurança (20.934343ms)
-[2026-12-28T01:16:10.656Z] ✔ servidor não entrega arquivos de fora da pasta do jogo (10.076611ms)
-[2026-12-28T01:16:10.656Z] ✔ verificação que não gerou arquivo não aparece como aprovada (9.458523ms)
-[2026-12-28T01:16:10.656Z] ✔ relatório separa o que reprova do que só avisa (10.43376ms)
-[2026-12-28T01:16:10.656Z] ℹ tests 11
-[2026-12-28T01:16:10.656Z] ℹ suites 0
-[2026-12-28T01:16:10.656Z] ℹ pass 11
-[2026-12-28T01:16:10.656Z] ℹ fail 0
-[2026-12-28T01:16:10.656Z] ℹ cancelled 0
-[2026-12-28T01:16:10.656Z] ℹ skipped 0
-[2026-12-28T01:16:10.656Z] ℹ todo 0
-[2026-12-28T01:16:10.656Z] ℹ duration_ms 219.563592
+[2026-12-28T01:42:47.776Z] + node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=relatorios/testes.xml testes/guardar-blue.test.mjs testes/jogo.test.mjs testes/relatorio.test.mjs
+[2026-12-28T01:42:47.776Z] ✔ guarda o endereço da Blue (2.062151ms)
+[2026-12-28T01:42:47.776Z] ✔ consulta com erro impede a publicação (1.058093ms)
+[2026-12-28T01:42:47.776Z] ✔ resposta sem endereço válido impede a publicação (4.857394ms)
+[2026-12-28T01:42:47.776Z] ✔ primeira publicação só passa quando não há versão no ar (0.325211ms)
+[2026-12-28T01:42:47.776Z] ✔ index.html só aponta para arquivos que existem (5.087883ms)
+[2026-12-28T01:42:47.776Z] ✔ ícones do manifest existem (0.609897ms)
+[2026-12-28T01:42:47.776Z] ✔ service worker só guarda arquivos que existem (5.105236ms)
+[2026-12-28T01:42:48.027Z] ✔ página inicial responde com os cabeçalhos de segurança (22.260189ms)
+[2026-12-28T01:42:48.027Z] ✔ servidor não entrega arquivos de fora da pasta do jogo (9.638209ms)
+[2026-12-28T01:42:48.027Z] ✔ verificação que não gerou arquivo não aparece como aprovada (3.811202ms)
+[2026-12-28T01:42:48.027Z] ✔ relatório separa o que reprova do que só avisa (6.428963ms)
+[2026-12-28T01:42:48.027Z] ℹ tests 11
+[2026-12-28T01:42:48.027Z] ℹ suites 0
+[2026-12-28T01:42:48.027Z] ℹ pass 11
+[2026-12-28T01:42:48.027Z] ℹ fail 0
+[2026-12-28T01:42:48.027Z] ℹ cancelled 0
+[2026-12-28T01:42:48.027Z] ℹ skipped 0
+[2026-12-28T01:42:48.027Z] ℹ todo 0
+[2026-12-28T01:42:48.027Z] ℹ duration_ms 219.526743
 [Pipeline] }
 [Pipeline] // catchError
 Post stage
 [Pipeline] junit
-[2026-12-28T01:16:12.833Z] Recording test results
-[2026-12-28T01:16:13.115Z] [Checks API] No suitable checks publisher found.
+[2026-12-28T01:42:51.325Z] Recording test results
+[2026-12-28T01:42:51.747Z] [Checks API] No suitable checks publisher found.
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
@@ -152,54 +154,51 @@ Post stage
 [Pipeline] catchError
 [Pipeline] {
 [Pipeline] sh
-[2026-12-28T01:16:20.182Z] + bash scripts/sast.sh
-[2026-12-28T01:16:38.178Z]
-[2026-12-28T01:16:38.179Z]
-[2026-12-28T01:16:38.179Z] ┌─────────────┐
-[2026-12-28T01:16:38.179Z] │ Scan Status │
-[2026-12-28T01:16:38.179Z] └─────────────┘
-[2026-12-28T01:16:38.179Z]   Scanning 68 files tracked by git with 395 Code rules:
-[2026-12-28T01:16:38.179Z]
-[2026-12-28T01:16:38.179Z]   Language      Rules   Files          Origin      Rules
-[2026-12-28T01:16:38.179Z]  ─────────────────────────────        ───────────────────
-[2026-12-28T01:16:38.179Z]   <multilang>      43      68          Community     395
-[2026-12-28T01:16:38.179Z]   js               81      11
-[2026-12-28T01:16:38.179Z]   yaml             12       9
-[2026-12-28T01:16:38.179Z]   terraform        58       5
-[2026-12-28T01:16:38.179Z]   json              1       3
-[2026-12-28T01:16:38.179Z]   dockerfile        1       2
-[2026-12-28T01:16:38.179Z]
-[2026-12-28T01:19:44.473Z] Warning: 4 timeout error(s) in EJR GAME - Dist/bundle/index-Cjqmxhkx.js when running the following rules:
-[2026-12-28T01:19:44.474Z] [javascript.aws-lambda.security.pg-sqli.pg-sqli, javascript.aws-lambda.security.tainted-html-string.tainted-html-string,
-[2026-12-28T01:19:44.474Z] javascript.aws-lambda.security.vm-runincontext-injection.vm-runincontext-injection,
-[2026-12-28T01:19:44.474Z] typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml]
-[2026-12-28T01:19:44.474Z]
-[2026-12-28T01:19:44.474Z]
-[2026-12-28T01:19:44.474Z] ┌──────────────┐
-[2026-12-28T01:19:44.474Z] │ Scan Summary │
-[2026-12-28T01:19:44.474Z] └──────────────┘
-[2026-12-28T01:19:44.474Z] ✅ Scan completed successfully.
-[2026-12-28T01:19:44.474Z]  • Findings: 0 (0 blocking)
-[2026-12-28T01:19:44.474Z]  • Rules run: 196
-[2026-12-28T01:19:44.474Z]  • Targets scanned: 68
-[2026-12-28T01:19:44.474Z]  • Parsed lines: ~99.9%
-[2026-12-28T01:19:44.474Z]  • Scan skipped:
-[2026-12-28T01:19:44.474Z]    ◦ Matching --exclude patterns: 1
-[2026-12-28T01:19:44.474Z]  • Scan was limited to files tracked by git
-[2026-12-28T01:19:44.474Z]  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
-[2026-12-28T01:19:44.474Z] Ran 196 rules on 68 files: 0 findings.
-[2026-12-28T01:19:44.474Z] (need more rules? `semgrep login` for additional free Semgrep Registry rules)
-[2026-12-28T01:19:44.474Z]
-[2026-12-28T01:19:44.474Z] If Semgrep missed a finding, please send us feedback to let us know!
-[2026-12-28T01:19:44.474Z] See https://semgrep.dev/docs/reporting-false-negatives/
-[2026-12-28T01:19:44.474Z] SAST: 0 achado(s), 0 de severidade ERROR.
-[2026-12-28T01:19:44.474Z] Arquivos analisados: 68. Análises incompletas: 6.
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.pg-sqli.pg-sqli
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.tainted-html-string.tainted-html-string
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.vm-runincontext-injection.vm-runincontext-injection
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js ['PartialParsing', [{'path': 'EJR GAME - Dist/bundle/index-Cjqmxhkx.js', 'start': {'line': 15, 'col': 105914, 'offset': 0}, 'end': {'line': 15, 'col': 105920, 'offset': 6}}]]
-[2026-12-28T01:19:44.474Z]   [INCOMPLETA] infra/docker/Dockerfile ['PartialParsing', [{'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 17, 'offset': 0}, 'end': {'line': 7, 'col': 18, 'offset': 1}}, {'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 37, 'offset': 0}, 'end': {'line': 7, 'col': 38, 'offset': 1}}]]
+[2026-12-28T01:42:59.850Z] + bash scripts/sast.sh
+[2026-12-28T01:43:14.618Z]
+[2026-12-28T01:43:14.618Z]
+[2026-12-28T01:43:14.618Z] ┌─────────────┐
+[2026-12-28T01:43:14.618Z] │ Scan Status │
+[2026-12-28T01:43:14.618Z] └─────────────┘
+[2026-12-28T01:43:14.618Z]   Scanning 68 files tracked by git with 395 Code rules:
+[2026-12-28T01:43:14.618Z]
+[2026-12-28T01:43:14.618Z]   Language      Rules   Files          Origin      Rules
+[2026-12-28T01:43:14.618Z]  ─────────────────────────────        ───────────────────
+[2026-12-28T01:43:14.618Z]   <multilang>      43      68          Community     395
+[2026-12-28T01:43:14.618Z]   js               81      11
+[2026-12-28T01:43:14.618Z]   yaml             12       9
+[2026-12-28T01:43:14.618Z]   terraform        58       5
+[2026-12-28T01:43:14.618Z]   json              1       3
+[2026-12-28T01:43:14.618Z]   dockerfile        1       2
+[2026-12-28T01:43:14.618Z]
+[2026-12-28T01:45:50.886Z] Warning: 2 timeout error(s) in EJR GAME - Dist/bundle/index-Cjqmxhkx.js when running the following rules:
+[2026-12-28T01:45:50.886Z] [javascript.aws-lambda.security.tainted-html-string.tainted-html-string, javascript.aws-lambda.security.vm-runincontext-
+[2026-12-28T01:45:50.886Z] injection.vm-runincontext-injection]
+[2026-12-28T01:45:50.886Z]
+[2026-12-28T01:45:50.886Z]
+[2026-12-28T01:45:50.886Z] ┌──────────────┐
+[2026-12-28T01:45:50.886Z] │ Scan Summary │
+[2026-12-28T01:45:50.886Z] └──────────────┘
+[2026-12-28T01:45:50.886Z] ✅ Scan completed successfully.
+[2026-12-28T01:45:50.886Z]  • Findings: 0 (0 blocking)
+[2026-12-28T01:45:50.886Z]  • Rules run: 196
+[2026-12-28T01:45:50.886Z]  • Targets scanned: 68
+[2026-12-28T01:45:50.886Z]  • Parsed lines: ~99.9%
+[2026-12-28T01:45:50.886Z]  • Scan skipped:
+[2026-12-28T01:45:50.886Z]    ◦ Matching --exclude patterns: 1
+[2026-12-28T01:45:50.886Z]  • Scan was limited to files tracked by git
+[2026-12-28T01:45:50.886Z]  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+[2026-12-28T01:45:50.886Z] Ran 196 rules on 68 files: 0 findings.
+[2026-12-28T01:45:50.886Z] (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+[2026-12-28T01:45:50.886Z]
+[2026-12-28T01:45:50.886Z] If Semgrep missed a finding, please send us feedback to let us know!
+[2026-12-28T01:45:50.886Z] See https://semgrep.dev/docs/reporting-false-negatives/
+[2026-12-28T01:45:54.141Z] SAST: 0 achado(s), 0 de severidade ERROR.
+[2026-12-28T01:45:54.142Z] Arquivos analisados: 68. Análises incompletas: 4.
+[2026-12-28T01:45:54.142Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.tainted-html-string.tainted-html-string
+[2026-12-28T01:45:54.142Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.vm-runincontext-injection.vm-runincontext-injection
+[2026-12-28T01:45:54.142Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js ['PartialParsing', [{'path': 'EJR GAME - Dist/bundle/index-Cjqmxhkx.js', 'start': {'line': 15, 'col': 105914, 'offset': 0}, 'end': {'line': 15, 'col': 105920, 'offset': 6}}]]
+[2026-12-28T01:45:54.142Z]   [INCOMPLETA] infra/docker/Dockerfile ['PartialParsing', [{'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 17, 'offset': 0}, 'end': {'line': 7, 'col': 18, 'offset': 1}}, {'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 37, 'offset': 0}, 'end': {'line': 7, 'col': 38, 'offset': 1}}]]
 [Pipeline] }
 [Pipeline] // catchError
 [Pipeline] }
@@ -209,33 +208,33 @@ Post stage
 [Pipeline] catchError
 [Pipeline] {
 [Pipeline] sh
-[2026-12-28T01:19:45.415Z] + bash scripts/sca.sh
-[2026-12-28T01:19:46.763Z] 2026-12-28T01:19:46Z	INFO	[vuln] Vulnerability scanning is enabled
-[2026-12-28T01:19:46.763Z] 2026-12-28T01:19:46Z	INFO	[misconfig] Misconfiguration scanning is enabled
-[2026-12-28T01:19:46.763Z] 2026-12-28T01:19:46Z	INFO	[checks-client] Using existing checks from cache	path="/root/.cache/trivy/policy/content"
-[2026-12-28T01:19:48.647Z] 2026-12-28T01:19:48Z	INFO	[secret] Secret scanning is enabled
-[2026-12-28T01:19:48.647Z] 2026-12-28T01:19:48Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
-[2026-12-28T01:19:48.647Z] 2026-12-28T01:19:48Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
-[2026-12-28T01:19:49.200Z] 2026-12-28T01:19:48Z	ERROR	[dockerfile scanner] Failed to parse file	file_path="infra/docker/Dockerfile.dockerignore" err="parse dockerfile instruction: parse instruction \"*\": unknown instruction: *"
-[2026-12-28T01:19:49.200Z] 2026-12-28T01:19:48Z	INFO	[terraform scanner] Scanning root module	file_path="infra/vercel"
-[2026-12-28T01:19:49.200Z] 2026-12-28T01:19:49Z	INFO	Number of language-specific files	num=0
-[2026-12-28T01:19:49.200Z] 2026-12-28T01:19:49Z	INFO	Detected config files	num=3
-[2026-12-28T01:19:51.071Z]
-[2026-12-28T01:19:51.071Z] Report Summary
-[2026-12-28T01:19:51.071Z]
-[2026-12-28T01:19:51.071Z] ┌─────────────────────────┬────────────┬─────────────────┬─────────┬───────────────────┐
-[2026-12-28T01:19:51.071Z] │         Target          │    Type    │ Vulnerabilities │ Secrets │ Misconfigurations │
-[2026-12-28T01:19:51.071Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
-[2026-12-28T01:19:51.071Z] │ infra/docker/Dockerfile │ dockerfile │        -        │    -    │         0         │
-[2026-12-28T01:19:51.071Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
-[2026-12-28T01:19:51.071Z] │ infra/vercel            │ terraform  │        -        │    -    │         0         │
-[2026-12-28T01:19:51.071Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
-[2026-12-28T01:19:51.071Z] │ jenkins/Dockerfile      │ dockerfile │        -        │    -    │         0         │
-[2026-12-28T01:19:51.071Z] └─────────────────────────┴────────────┴─────────────────┴─────────┴───────────────────┘
-[2026-12-28T01:19:51.072Z] Legend:
-[2026-12-28T01:19:51.072Z] - '-': Not scanned
-[2026-12-28T01:19:51.072Z] - '0': Clean (no security findings detected)
-[2026-12-28T01:19:51.072Z]
+[2026-12-28T01:46:05.385Z] + bash scripts/sca.sh
+[2026-12-28T01:46:09.512Z] 2026-12-28T01:46:08Z	INFO	[vuln] Vulnerability scanning is enabled
+[2026-12-28T01:46:09.512Z] 2026-12-28T01:46:08Z	INFO	[misconfig] Misconfiguration scanning is enabled
+[2026-12-28T01:46:11.376Z] 2026-12-28T01:46:11Z	INFO	[checks-client] Using existing checks from cache	path="/root/.cache/trivy/policy/content"
+[2026-12-28T01:46:13.240Z] 2026-12-28T01:46:12Z	INFO	[secret] Secret scanning is enabled
+[2026-12-28T01:46:13.240Z] 2026-12-28T01:46:12Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+[2026-12-28T01:46:13.240Z] 2026-12-28T01:46:12Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+[2026-12-28T01:46:13.491Z] 2026-12-28T01:46:13Z	ERROR	[dockerfile scanner] Failed to parse file	file_path="infra/docker/Dockerfile.dockerignore" err="parse dockerfile instruction: parse instruction \"*\": unknown instruction: *"
+[2026-12-28T01:46:13.491Z] 2026-12-28T01:46:13Z	INFO	[terraform scanner] Scanning root module	file_path="infra/vercel"
+[2026-12-28T01:46:13.491Z] 2026-12-28T01:46:13Z	INFO	Number of language-specific files	num=0
+[2026-12-28T01:46:13.491Z] 2026-12-28T01:46:13Z	INFO	Detected config files	num=3
+[2026-12-28T01:46:19.978Z]
+[2026-12-28T01:46:19.978Z] Report Summary
+[2026-12-28T01:46:19.978Z]
+[2026-12-28T01:46:19.978Z] ┌─────────────────────────┬────────────┬─────────────────┬─────────┬───────────────────┐
+[2026-12-28T01:46:19.978Z] │         Target          │    Type    │ Vulnerabilities │ Secrets │ Misconfigurations │
+[2026-12-28T01:46:19.978Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T01:46:19.978Z] │ infra/docker/Dockerfile │ dockerfile │        -        │    -    │         0         │
+[2026-12-28T01:46:19.978Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T01:46:19.978Z] │ infra/vercel            │ terraform  │        -        │    -    │         0         │
+[2026-12-28T01:46:19.978Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T01:46:19.978Z] │ jenkins/Dockerfile      │ dockerfile │        -        │    -    │         0         │
+[2026-12-28T01:46:19.978Z] └─────────────────────────┴────────────┴─────────────────┴─────────┴───────────────────┘
+[2026-12-28T01:46:19.978Z] Legend:
+[2026-12-28T01:46:19.978Z] - '-': Not scanned
+[2026-12-28T01:46:19.978Z] - '0': Clean (no security findings detected)
+[2026-12-28T01:46:19.978Z]
 [Pipeline] }
 [Pipeline] // catchError
 [Pipeline] }
@@ -245,88 +244,88 @@ Post stage
 [Pipeline] catchError
 [Pipeline] {
 [Pipeline] sh
-[2026-12-28T01:19:52.440Z] + bash scripts/dast.sh basico
-[2026-12-28T01:19:52.996Z] Jogo em http://localhost:4173
-[2026-12-28T01:24:14.798Z] Using the Automation Framework
-[2026-12-28T01:24:14.800Z] Total of 232 URLs
-[2026-12-28T01:24:14.800Z] PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
-[2026-12-28T01:24:14.800Z] PASS: In Page Banner Information Leak [10009]
-[2026-12-28T01:24:14.800Z] PASS: Cookie No HttpOnly Flag [10010]
-[2026-12-28T01:24:14.800Z] PASS: Cookie Without Secure Flag [10011]
-[2026-12-28T01:24:14.800Z] PASS: Re-examine Cache-control Directives [10015]
-[2026-12-28T01:24:14.800Z] PASS: Cross-Domain JavaScript Source File Inclusion [10017]
-[2026-12-28T01:24:14.800Z] PASS: Content-Type Header Missing [10019]
-[2026-12-28T01:24:14.800Z] PASS: Anti-clickjacking Header [10020]
-[2026-12-28T01:24:14.800Z] PASS: X-Content-Type-Options Header Missing [10021]
-[2026-12-28T01:24:14.800Z] PASS: Information Disclosure - Debug Error Messages [10023]
-[2026-12-28T01:24:14.800Z] PASS: Information Disclosure - Sensitive Information in URL [10024]
-[2026-12-28T01:24:14.800Z] PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
-[2026-12-28T01:24:14.800Z] PASS: HTTP Parameter Override [10026]
-[2026-12-28T01:24:14.800Z] PASS: Information Disclosure - Suspicious Comments [10027]
-[2026-12-28T01:24:14.800Z] PASS: Off-site Redirect [10028]
-[2026-12-28T01:24:14.800Z] PASS: Cookie Poisoning [10029]
-[2026-12-28T01:24:14.800Z] PASS: User Controllable Charset [10030]
-[2026-12-28T01:24:14.800Z] PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
-[2026-12-28T01:24:14.800Z] PASS: Viewstate [10032]
-[2026-12-28T01:24:14.800Z] PASS: Directory Browsing [10033]
-[2026-12-28T01:24:14.800Z] PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
-[2026-12-28T01:24:14.800Z] PASS: Strict-Transport-Security Header [10035]
-[2026-12-28T01:24:14.800Z] PASS: HTTP Server Response Header [10036]
-[2026-12-28T01:24:14.800Z] PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
-[2026-12-28T01:24:14.800Z] PASS: Content Security Policy (CSP) Header Not Set [10038]
-[2026-12-28T01:24:14.800Z] PASS: X-Backend-Server Header Information Leak [10039]
-[2026-12-28T01:24:14.800Z] PASS: Secure Pages Include Mixed Content [10040]
-[2026-12-28T01:24:14.800Z] PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
-[2026-12-28T01:24:14.801Z] PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
-[2026-12-28T01:24:14.801Z] PASS: User Controllable JavaScript Event (XSS) [10043]
-[2026-12-28T01:24:14.801Z] PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
-[2026-12-28T01:24:14.801Z] PASS: Retrieved from Cache [10050]
-[2026-12-28T01:24:14.801Z] PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
-[2026-12-28T01:24:14.801Z] PASS: Cookie without SameSite Attribute [10054]
-[2026-12-28T01:24:14.801Z] PASS: X-Debug-Token Information Leak [10056]
-[2026-12-28T01:24:14.801Z] PASS: Username Hash Found [10057]
-[2026-12-28T01:24:14.801Z] PASS: X-AspNet-Version Response Header [10061]
-[2026-12-28T01:24:14.801Z] PASS: PII Disclosure [10062]
-[2026-12-28T01:24:14.801Z] PASS: Permissions Policy Header Not Set [10063]
-[2026-12-28T01:24:14.801Z] PASS: Timestamp Disclosure [10096]
-[2026-12-28T01:24:14.801Z] PASS: Hash Disclosure [10097]
-[2026-12-28T01:24:14.801Z] PASS: Cross-Domain Misconfiguration [10098]
-[2026-12-28T01:24:14.801Z] PASS: Source Code Disclosure [10099]
-[2026-12-28T01:24:14.801Z] PASS: Weak Authentication Method [10105]
-[2026-12-28T01:24:14.801Z] PASS: Reverse Tabnabbing [10108]
-[2026-12-28T01:24:14.801Z] PASS: Dangerous JS Functions [10110]
-[2026-12-28T01:24:14.801Z] PASS: Authentication Request Identified [10111]
-[2026-12-28T01:24:14.801Z] PASS: Session Management Response Identified [10112]
-[2026-12-28T01:24:14.801Z] PASS: Verification Request Identified [10113]
-[2026-12-28T01:24:14.801Z] PASS: Script Served From Malicious Domain (polyfill) [10115]
-[2026-12-28T01:24:14.801Z] PASS: ZAP is Out of Date [10116]
-[2026-12-28T01:24:14.801Z] PASS: Absence of Anti-CSRF Tokens [10202]
-[2026-12-28T01:24:14.801Z] PASS: Private IP Disclosure [2]
-[2026-12-28T01:24:14.801Z] PASS: Server Side Technology Version with Known Vulnerabilities [20020]
-[2026-12-28T01:24:14.801Z] PASS: Session ID in URL Rewrite [3]
-[2026-12-28T01:24:14.801Z] PASS: Script Passive Scan Rules [50001]
-[2026-12-28T01:24:14.801Z] PASS: Stats Passive Scan Rule [50003]
-[2026-12-28T01:24:14.801Z] PASS: Insecure JSF ViewState [90001]
-[2026-12-28T01:24:14.801Z] PASS: Java Serialization Object [90002]
-[2026-12-28T01:24:14.801Z] PASS: Sub Resource Integrity Attribute Missing [90003]
-[2026-12-28T01:24:14.801Z] PASS: Insufficient Site Isolation Against Spectre Vulnerability [90004]
-[2026-12-28T01:24:14.801Z] PASS: Charset Mismatch [90011]
-[2026-12-28T01:24:14.801Z] PASS: Application Error Disclosure [90022]
-[2026-12-28T01:24:14.801Z] PASS: WSDL File Detection [90030]
-[2026-12-28T01:24:14.801Z] PASS: Loosely Scoped Cookie [90033]
-[2026-12-28T01:24:14.801Z] WARN-NEW: Storable and Cacheable Content [10049] x 6
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/sitemap.xml (404 Not Found)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/ (200 OK)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/assets/ui/rewards/badge_primeira_faisca.png (200 OK)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/bundle/index-Dq-eCCBt.css (200 OK)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/bundle/react-Cb4AM5Ez.js (200 OK)
-[2026-12-28T01:24:14.801Z] WARN-NEW: CSP: style-src unsafe-inline [10055] x 2
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/ (200 OK)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/index.html (200 OK)
-[2026-12-28T01:24:14.801Z] WARN-NEW: Modern Web Application [10109] x 2
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/ (200 OK)
-[2026-12-28T01:24:14.801Z] 	http://127.0.0.1:4173/index.html (200 OK)
-[2026-12-28T01:24:14.801Z] FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 3	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 65
+[2026-12-28T01:46:24.086Z] + bash scripts/dast.sh basico
+[2026-12-28T01:46:24.337Z] Jogo em http://localhost:4173
+[2026-12-28T01:49:30.619Z] Using the Automation Framework
+[2026-12-28T01:49:30.619Z] Total of 159 URLs
+[2026-12-28T01:49:30.619Z] PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
+[2026-12-28T01:49:30.619Z] PASS: In Page Banner Information Leak [10009]
+[2026-12-28T01:49:30.619Z] PASS: Cookie No HttpOnly Flag [10010]
+[2026-12-28T01:49:30.619Z] PASS: Cookie Without Secure Flag [10011]
+[2026-12-28T01:49:30.619Z] PASS: Re-examine Cache-control Directives [10015]
+[2026-12-28T01:49:30.619Z] PASS: Cross-Domain JavaScript Source File Inclusion [10017]
+[2026-12-28T01:49:30.619Z] PASS: Content-Type Header Missing [10019]
+[2026-12-28T01:49:30.619Z] PASS: Anti-clickjacking Header [10020]
+[2026-12-28T01:49:30.619Z] PASS: X-Content-Type-Options Header Missing [10021]
+[2026-12-28T01:49:30.619Z] PASS: Information Disclosure - Debug Error Messages [10023]
+[2026-12-28T01:49:30.619Z] PASS: Information Disclosure - Sensitive Information in URL [10024]
+[2026-12-28T01:49:30.620Z] PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
+[2026-12-28T01:49:30.620Z] PASS: HTTP Parameter Override [10026]
+[2026-12-28T01:49:30.620Z] PASS: Information Disclosure - Suspicious Comments [10027]
+[2026-12-28T01:49:30.620Z] PASS: Off-site Redirect [10028]
+[2026-12-28T01:49:30.620Z] PASS: Cookie Poisoning [10029]
+[2026-12-28T01:49:30.620Z] PASS: User Controllable Charset [10030]
+[2026-12-28T01:49:30.620Z] PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
+[2026-12-28T01:49:30.620Z] PASS: Viewstate [10032]
+[2026-12-28T01:49:30.620Z] PASS: Directory Browsing [10033]
+[2026-12-28T01:49:30.620Z] PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
+[2026-12-28T01:49:30.620Z] PASS: Strict-Transport-Security Header [10035]
+[2026-12-28T01:49:30.620Z] PASS: HTTP Server Response Header [10036]
+[2026-12-28T01:49:30.620Z] PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
+[2026-12-28T01:49:30.620Z] PASS: Content Security Policy (CSP) Header Not Set [10038]
+[2026-12-28T01:49:30.620Z] PASS: X-Backend-Server Header Information Leak [10039]
+[2026-12-28T01:49:30.620Z] PASS: Secure Pages Include Mixed Content [10040]
+[2026-12-28T01:49:30.620Z] PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
+[2026-12-28T01:49:30.620Z] PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
+[2026-12-28T01:49:30.620Z] PASS: User Controllable JavaScript Event (XSS) [10043]
+[2026-12-28T01:49:30.620Z] PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
+[2026-12-28T01:49:30.620Z] PASS: Retrieved from Cache [10050]
+[2026-12-28T01:49:30.620Z] PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
+[2026-12-28T01:49:30.620Z] PASS: Cookie without SameSite Attribute [10054]
+[2026-12-28T01:49:30.620Z] PASS: X-Debug-Token Information Leak [10056]
+[2026-12-28T01:49:30.620Z] PASS: Username Hash Found [10057]
+[2026-12-28T01:49:30.620Z] PASS: X-AspNet-Version Response Header [10061]
+[2026-12-28T01:49:30.620Z] PASS: PII Disclosure [10062]
+[2026-12-28T01:49:30.620Z] PASS: Permissions Policy Header Not Set [10063]
+[2026-12-28T01:49:30.620Z] PASS: Timestamp Disclosure [10096]
+[2026-12-28T01:49:30.620Z] PASS: Hash Disclosure [10097]
+[2026-12-28T01:49:30.620Z] PASS: Cross-Domain Misconfiguration [10098]
+[2026-12-28T01:49:30.620Z] PASS: Source Code Disclosure [10099]
+[2026-12-28T01:49:30.620Z] PASS: Weak Authentication Method [10105]
+[2026-12-28T01:49:30.620Z] PASS: Reverse Tabnabbing [10108]
+[2026-12-28T01:49:30.620Z] PASS: Dangerous JS Functions [10110]
+[2026-12-28T01:49:30.620Z] PASS: Authentication Request Identified [10111]
+[2026-12-28T01:49:30.620Z] PASS: Session Management Response Identified [10112]
+[2026-12-28T01:49:30.620Z] PASS: Verification Request Identified [10113]
+[2026-12-28T01:49:30.620Z] PASS: Script Served From Malicious Domain (polyfill) [10115]
+[2026-12-28T01:49:30.620Z] PASS: ZAP is Out of Date [10116]
+[2026-12-28T01:49:30.620Z] PASS: Absence of Anti-CSRF Tokens [10202]
+[2026-12-28T01:49:30.620Z] PASS: Private IP Disclosure [2]
+[2026-12-28T01:49:30.620Z] PASS: Server Side Technology Version with Known Vulnerabilities [20020]
+[2026-12-28T01:49:30.620Z] PASS: Session ID in URL Rewrite [3]
+[2026-12-28T01:49:30.620Z] PASS: Script Passive Scan Rules [50001]
+[2026-12-28T01:49:30.620Z] PASS: Stats Passive Scan Rule [50003]
+[2026-12-28T01:49:30.620Z] PASS: Insecure JSF ViewState [90001]
+[2026-12-28T01:49:30.620Z] PASS: Java Serialization Object [90002]
+[2026-12-28T01:49:30.620Z] PASS: Sub Resource Integrity Attribute Missing [90003]
+[2026-12-28T01:49:30.620Z] PASS: Insufficient Site Isolation Against Spectre Vulnerability [90004]
+[2026-12-28T01:49:30.620Z] PASS: Charset Mismatch [90011]
+[2026-12-28T01:49:30.620Z] PASS: Application Error Disclosure [90022]
+[2026-12-28T01:49:30.620Z] PASS: WSDL File Detection [90030]
+[2026-12-28T01:49:30.620Z] PASS: Loosely Scoped Cookie [90033]
+[2026-12-28T01:49:30.620Z] WARN-NEW: Storable and Cacheable Content [10049] x 7
+[2026-12-28T01:49:30.620Z] 	http://127.0.0.1:4173/robots.txt (404 Not Found)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/sitemap.xml (404 Not Found)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/assets/ui/rewards/badge_primeira_faisca.png (200 OK)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/bundle/index-Dq-eCCBt.css (200 OK)
+[2026-12-28T01:49:30.621Z] WARN-NEW: CSP: style-src unsafe-inline [10055] x 2
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/index.html (200 OK)
+[2026-12-28T01:49:30.621Z] WARN-NEW: Modern Web Application [10109] x 2
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T01:49:30.621Z] 	http://127.0.0.1:4173/index.html (200 OK)
+[2026-12-28T01:49:30.621Z] FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 3	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 65
 [Pipeline] }
 [Pipeline] // catchError
 [Pipeline] }
@@ -336,34 +335,33 @@ Post stage
 [Pipeline] stage
 [Pipeline] { (Relatório)
 [Pipeline] sh
-[2026-12-28T01:24:15.937Z] + node scripts/relatorio.mjs
-[2026-12-28T01:24:16.189Z] # Relatório da pipeline
-[2026-12-28T01:24:16.189Z]
-[2026-12-28T01:24:16.189Z] - Execução: jenkins-pi-ejr-robotica-feature%2Fjenkins-4
-[2026-12-28T01:24:16.189Z] - Branch: feature/jenkins
-[2026-12-28T01:24:16.189Z] - Commit: 456e28cc8f31ff5bf65f7d4948ffab671666a893
-[2026-12-28T01:24:16.189Z] - Data: 2026-12-28T01:24:15.881Z
-[2026-12-28T01:24:16.189Z]
-[2026-12-28T01:24:16.189Z] | Verificação | Ferramenta | Situação | Resultado |
-[2026-12-28T01:24:16.189Z] |---|---|---|---|
-[2026-12-28T01:24:16.189Z] | Testes | node --test | APROVADO | 11 teste(s), 0 falha(s) |
-[2026-12-28T01:24:16.189Z] | SAST | Semgrep | APROVADO | 0 achado(s), 0 ERROR; 68 arquivos; 6 análise(s) incompleta(s) |
-[2026-12-28T01:24:16.189Z] | SCA | Trivy | APROVADO | 0 achado(s) HIGH ou CRITICAL |
-[2026-12-28T01:24:16.189Z] | DAST | ZAP | APROVADO | 5 alerta(s), 0 de regra que reprova |
-[2026-12-28T01:24:16.189Z]
-[2026-12-28T01:24:16.189Z] ## Achados: DAST
-[2026-12-28T01:24:16.189Z]
-[2026-12-28T01:24:16.189Z] | Gravidade | Regra | Onde ou o quê |
-[2026-12-28T01:24:16.189Z] |---|---|---|
-[2026-12-28T01:24:16.189Z] | Medium (High) | 10055 | CSP: style-src unsafe-inline (2x) |
-[2026-12-28T01:24:16.189Z] | Informational (High) | 120000 | Information Disclosure - Information in Browser localStorage (1x) |
-[2026-12-28T01:24:16.189Z] | Informational (Medium) | 10109 | Modern Web Application (2x) |
-[2026-12-28T01:24:16.189Z] | Informational (Medium) | 10049 | Storable and Cacheable Content (1x) |
-[2026-12-28T01:24:16.189Z] | Informational (Medium) | 10049 | Storable but Non-Cacheable Content (5x) |
-[2026-12-28T01:24:16.189Z]
+[2026-12-28T01:49:31.806Z] + node scripts/relatorio.mjs
+[2026-12-28T01:49:32.086Z] # Relatório da pipeline
+[2026-12-28T01:49:32.086Z]
+[2026-12-28T01:49:32.086Z] - Execução: jenkins-pi-ejr-robotica-feature%2Fjenkins-6
+[2026-12-28T01:49:32.086Z] - Branch: feature/jenkins
+[2026-12-28T01:49:32.086Z] - Commit: de5c1b109640fce76efee6290566c31edd4bd626
+[2026-12-28T01:49:32.086Z] - Data: 2026-12-28T01:49:31.892Z
+[2026-12-28T01:49:32.086Z]
+[2026-12-28T01:49:32.086Z] | Verificação | Ferramenta | Situação | Resultado |
+[2026-12-28T01:49:32.086Z] |---|---|---|---|
+[2026-12-28T01:49:32.086Z] | Testes | node --test | APROVADO | 11 teste(s), 0 falha(s) |
+[2026-12-28T01:49:32.086Z] | SAST | Semgrep | APROVADO | 0 achado(s), 0 ERROR; 68 arquivos; 4 análise(s) incompleta(s) |
+[2026-12-28T01:49:32.086Z] | SCA | Trivy | APROVADO | 0 achado(s) HIGH ou CRITICAL |
+[2026-12-28T01:49:32.086Z] | DAST | ZAP | APROVADO | 4 alerta(s), 0 de regra que reprova |
+[2026-12-28T01:49:32.086Z]
+[2026-12-28T01:49:32.086Z] ## Achados: DAST
+[2026-12-28T01:49:32.086Z]
+[2026-12-28T01:49:32.086Z] | Gravidade | Regra | Onde ou o quê |
+[2026-12-28T01:49:32.086Z] |---|---|---|
+[2026-12-28T01:49:32.086Z] | Medium (High) | 10055 | CSP: style-src unsafe-inline (2x) |
+[2026-12-28T01:49:32.086Z] | Informational (Medium) | 10109 | Modern Web Application (2x) |
+[2026-12-28T01:49:32.086Z] | Informational (Medium) | 10049 | Storable and Cacheable Content (2x) |
+[2026-12-28T01:49:32.086Z] | Informational (Medium) | 10049 | Storable but Non-Cacheable Content (5x) |
+[2026-12-28T01:49:32.086Z]
 Post stage
 [Pipeline] archiveArtifacts
-[2026-12-28T01:24:16.340Z] Archiving artifacts
+[2026-12-28T01:49:32.408Z] Archiving artifacts
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] }
