@@ -1,6 +1,6 @@
 # Pipeline DevSecOps no Jenkins
 
-Atividade do terceiro módulo. O [Jenkinsfile](../../Jenkinsfile) roda a cada mudança encontrada no repositório do PI. Para ligar o Jenkins, veja [jenkins/README.md](../../jenkins/README.md).
+Atividade do terceiro módulo. O [Jenkinsfile](../../Jenkinsfile) roda a cada mudança encontrada no repositório do PI. Para ligar o Jenkins, veja [jenkins/README.md](../../jenkins/README.md). Os resultados estão nas [evidências](evidencias/README.md).
 
 ## Etapas
 

@@ -1,0 +1,426 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-eedd3e545f1a399eb1d81f50cf1af222/.git # timeout=10
+Setting origin to file:///repositorio.git
+ > git config remote.origin.url file:///repositorio.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/develop
+Seen branch in repository origin/feature/jenkins
+Seen branch in repository origin/feature/teste-bloqueio
+Seen branch in repository origin/main
+Seen 4 remote branches
+Obtained Jenkinsfile from c16d7eb2ac358bfb78eb71b902f5874a7414e60a
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Still waiting to schedule task
+Waiting for next available executor
+Running on Jenkins in /var/jenkins_home/workspace/_robotica_feature_teste-bloqueio
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-28T00:38:35.616Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] deleteDir
+[Pipeline] script
+[Pipeline] {
+[Pipeline] checkout
+[2026-12-28T00:38:38.451Z] The recommended git tool is: git
+[2026-12-28T00:38:38.452Z] No credentials specified
+[2026-12-28T00:38:38.456Z] Cloning the remote Git repository
+[2026-12-28T00:38:38.457Z] Cloning with configured refspecs honoured and without tags
+[2026-12-28T00:38:38.457Z] Cloning repository file:///repositorio.git
+[2026-12-28T00:38:38.461Z]  > git init /var/jenkins_home/workspace/_robotica_feature_teste-bloqueio # timeout=10
+[2026-12-28T00:38:38.585Z] Fetching upstream changes from file:///repositorio.git
+[2026-12-28T00:38:38.586Z]  > git --version # timeout=10
+[2026-12-28T00:38:38.618Z]  > git --version # 'git version 2.47.3'
+[2026-12-28T00:38:38.620Z]  > git fetch --no-tags --force --progress -- file:///repositorio.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T00:38:41.920Z]  > git config remote.origin.url file:///repositorio.git # timeout=10
+[2026-12-28T00:38:41.932Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T00:38:41.973Z] Avoid second fetch
+[2026-12-28T00:38:41.975Z] Checking out Revision c16d7eb2ac358bfb78eb71b902f5874a7414e60a (feature/teste-bloqueio)
+[2026-12-28T00:38:41.975Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-28T00:38:41.989Z]  > git checkout -f c16d7eb2ac358bfb78eb71b902f5874a7414e60a # timeout=10
+[2026-12-28T00:38:42.159Z] Commit message: "test: contêiner como root, para provar o bloqueio"
+[2026-12-28T00:38:42.160Z] First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-28T00:38:47.189Z] + mkdir -p relatorios
+[2026-12-28T00:38:47.189Z] + git log -1 --format=Commit %h: %s
+[2026-12-28T00:38:47.189Z] Commit c16d7eb: test: contêiner como root, para provar o bloqueio
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-28T00:38:53.385Z] + bash scripts/build.sh
+[2026-12-28T00:38:56.626Z] #0 building with "default" instance using docker driver
+[2026-12-28T00:38:56.626Z]
+[2026-12-28T00:38:56.626Z] #1 [internal] load build definition from Dockerfile
+[2026-12-28T00:39:06.507Z] #1 transferring dockerfile:
+[2026-12-28T00:39:06.758Z] #1 transferring dockerfile: 791B 0.0s done
+[2026-12-28T00:39:09.244Z] #1 DONE 12.9s
+[2026-12-28T00:39:10.156Z]
+[2026-12-28T00:39:10.156Z] #2 [internal] load metadata for docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+[2026-12-28T00:39:13.425Z] #2 DONE 3.2s
+[2026-12-28T00:39:13.676Z]
+[2026-12-28T00:39:13.676Z] #3 [internal] load build context
+[2026-12-28T00:39:17.832Z] #3 ...
+[2026-12-28T00:39:17.832Z]
+[2026-12-28T00:39:17.832Z] #4 [1/5] FROM docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+[2026-12-28T00:39:17.832Z] #4 resolve docker.io/library/node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 3.9s done
+[2026-12-28T00:39:17.832Z] #4 DONE 4.1s
+[2026-12-28T00:39:17.832Z]
+[2026-12-28T00:39:17.832Z] #3 [internal] load build context
+[2026-12-28T00:39:18.084Z] #3 transferring context:
+[2026-12-28T00:39:19.959Z] #3 transferring context: 9.03MB 1.7s done
+[2026-12-28T00:39:19.959Z] #3 DONE 6.4s
+[2026-12-28T00:39:20.510Z]
+[2026-12-28T00:39:20.510Z] #5 [2/5] WORKDIR /app
+[2026-12-28T00:39:20.510Z] #5 CACHED
+[2026-12-28T00:39:20.510Z]
+[2026-12-28T00:39:20.510Z] #6 [3/5] COPY vercel.json package.json ./
+[2026-12-28T00:39:20.510Z] #6 CACHED
+[2026-12-28T00:39:20.510Z]
+[2026-12-28T00:39:20.510Z] #7 [4/5] COPY scripts/servidor-local.mjs scripts/
+[2026-12-28T00:39:20.510Z] #7 CACHED
+[2026-12-28T00:39:20.510Z]
+[2026-12-28T00:39:20.510Z] #8 [5/5] COPY [EJR GAME - Dist/, EJR GAME - Dist/]
+[2026-12-28T00:39:20.510Z] #8 CACHED
+[2026-12-28T00:39:20.510Z]
+[2026-12-28T00:39:20.510Z] #9 exporting to image
+[2026-12-28T00:39:20.510Z] #9 exporting layers done
+[2026-12-28T00:39:20.510Z] #9 exporting manifest sha256:c2989ade0d53627cbd2cc9ea36ee7e4becbb181137c23b073af7af7c7e9ccbfe
+[2026-12-28T00:39:21.422Z] #9 exporting manifest sha256:c2989ade0d53627cbd2cc9ea36ee7e4becbb181137c23b073af7af7c7e9ccbfe 1.0s done
+[2026-12-28T00:39:21.423Z] #9 exporting config sha256:d0614871c08d66e016f822589e53054a87461f0a3b535fa01eb05a6fb151f6a1
+[2026-12-28T00:39:22.335Z] #9 exporting config sha256:d0614871c08d66e016f822589e53054a87461f0a3b535fa01eb05a6fb151f6a1 0.7s done
+[2026-12-28T00:39:23.680Z] #9 exporting attestation manifest sha256:a6053d6b3e6c82efe0dca790873e5b137d329b7004aff8be36b7485ba779fc98
+[2026-12-28T00:39:28.884Z] #9 exporting attestation manifest sha256:a6053d6b3e6c82efe0dca790873e5b137d329b7004aff8be36b7485ba779fc98 4.8s done
+[2026-12-28T00:39:28.885Z] #9 exporting manifest list sha256:087b2aa7cbdff1a0cc7585eea69984d8c7247142bda114018c2343a12f548181
+[2026-12-28T00:39:34.081Z] #9 exporting manifest list sha256:087b2aa7cbdff1a0cc7585eea69984d8c7247142bda114018c2343a12f548181 5.5s done
+[2026-12-28T00:39:34.081Z] #9 naming to docker.io/library/ejr-jogo:verificacao
+[2026-12-28T00:39:34.633Z] #9 naming to docker.io/library/ejr-jogo:verificacao 0.8s done
+[2026-12-28T00:39:34.884Z] #9 unpacking to docker.io/library/ejr-jogo:verificacao
+[2026-12-28T00:39:37.370Z] #9 unpacking to docker.io/library/ejr-jogo:verificacao 2.5s done
+[2026-12-28T00:39:39.856Z] #9 DONE 19.0s
+[2026-12-28T00:40:18.439Z] Saúde do contêiner: healthy
+[2026-12-28T00:40:18.449Z] Imagem ejr-jogo:verificacao pronta: 70411407 bytes, sha256:087b2aa7cbdff1a0cc7585eea69984d8c7247142bda114018c2343a12f548181
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Testes)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-28T00:40:23.393Z] + node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=relatorios/testes.xml testes/guardar-blue.test.mjs testes/jogo.test.mjs testes/relatorio.test.mjs
+[2026-12-28T00:40:23.717Z] ✔ guarda o endereço da Blue (3.586679ms)
+[2026-12-28T00:40:23.717Z] ✔ consulta com erro impede a publicação (1.030413ms)
+[2026-12-28T00:40:23.717Z] ✔ resposta sem endereço válido impede a publicação (6.016459ms)
+[2026-12-28T00:40:23.717Z] ✔ primeira publicação só passa quando não há versão no ar (0.377914ms)
+[2026-12-28T00:40:23.717Z] ✔ index.html só aponta para arquivos que existem (5.679989ms)
+[2026-12-28T00:40:23.717Z] ✔ ícones do manifest existem (1.118081ms)
+[2026-12-28T00:40:23.717Z] ✔ service worker só guarda arquivos que existem (6.692876ms)
+[2026-12-28T00:40:23.717Z] ✔ página inicial responde com os cabeçalhos de segurança (35.663794ms)
+[2026-12-28T00:40:23.717Z] ✔ servidor não entrega arquivos de fora da pasta do jogo (10.685791ms)
+[2026-12-28T00:40:23.717Z] ✔ verificação que não gerou arquivo não aparece como aprovada (71.874897ms)
+[2026-12-28T00:40:23.717Z] ✔ relatório separa o que reprova do que só avisa (12.294888ms)
+[2026-12-28T00:40:23.717Z] ℹ tests 11
+[2026-12-28T00:40:23.717Z] ℹ suites 0
+[2026-12-28T00:40:23.717Z] ℹ pass 11
+[2026-12-28T00:40:23.717Z] ℹ fail 0
+[2026-12-28T00:40:23.717Z] ℹ cancelled 0
+[2026-12-28T00:40:23.717Z] ℹ skipped 0
+[2026-12-28T00:40:23.717Z] ℹ todo 0
+[2026-12-28T00:40:23.717Z] ℹ duration_ms 317.094462
+[Pipeline] }
+[Pipeline] // catchError
+Post stage
+[Pipeline] junit
+[2026-12-28T00:40:26.476Z] Recording test results
+[2026-12-28T00:40:26.881Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scan)
+[Pipeline] stage
+[Pipeline] { (SAST (Semgrep))
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-28T00:40:32.684Z] + bash scripts/sast.sh
+[2026-12-28T00:40:44.787Z]
+[2026-12-28T00:40:44.787Z]
+[2026-12-28T00:40:44.787Z] ┌─────────────┐
+[2026-12-28T00:40:44.787Z] │ Scan Status │
+[2026-12-28T00:40:44.787Z] └─────────────┘
+[2026-12-28T00:40:44.787Z]   Scanning 63 files tracked by git with 395 Code rules:
+[2026-12-28T00:40:44.787Z]
+[2026-12-28T00:40:44.787Z]   Language      Rules   Files          Origin      Rules
+[2026-12-28T00:40:44.787Z]  ─────────────────────────────        ───────────────────
+[2026-12-28T00:40:44.787Z]   <multilang>      43      63          Community     395
+[2026-12-28T00:40:44.787Z]   js               81      11
+[2026-12-28T00:40:44.787Z]   yaml             12       9
+[2026-12-28T00:40:44.787Z]   terraform        58       5
+[2026-12-28T00:40:44.793Z]   json              1       3
+[2026-12-28T00:40:44.794Z]   dockerfile        1       2
+[2026-12-28T00:40:44.794Z]
+[2026-12-28T00:43:51.065Z] Warning: 3 timeout error(s) in EJR GAME - Dist/bundle/index-Cjqmxhkx.js when running the following rules:
+[2026-12-28T00:43:51.066Z] [javascript.aws-lambda.security.pg-sqli.pg-sqli, javascript.aws-lambda.security.tainted-html-string.tainted-html-string,
+[2026-12-28T00:43:51.066Z] javascript.aws-lambda.security.vm-runincontext-injection.vm-runincontext-injection]
+[2026-12-28T00:43:51.066Z]
+[2026-12-28T00:43:51.066Z]
+[2026-12-28T00:43:51.066Z] ┌────────────────┐
+[2026-12-28T00:43:51.066Z] │ 1 Code Finding │
+[2026-12-28T00:43:51.066Z] └────────────────┘
+[2026-12-28T00:43:51.066Z]
+[2026-12-28T00:43:51.066Z]     infra/docker/Dockerfile
+[2026-12-28T00:43:51.066Z]    ❯❯❱ dockerfile.security.last-user-is-root.last-user-is-root
+[2026-12-28T00:43:51.066Z]           ❰❰ Blocking ❱❱
+[2026-12-28T00:43:51.066Z]           The last user in the container is 'root'. This is a security hazard because if an attacker gains
+[2026-12-28T00:43:51.067Z]           control of the container they will have root access. Switch back to another user after running
+[2026-12-28T00:43:51.067Z]           commands as 'root'.
+[2026-12-28T00:43:51.067Z]           Details: https://sg.run/5Z43
+[2026-12-28T00:43:51.067Z]
+[2026-12-28T00:43:51.067Z]            10┆ USER root
+[2026-12-28T00:43:51.067Z]
+[2026-12-28T00:43:51.067Z]
+[2026-12-28T00:43:51.067Z]
+[2026-12-28T00:43:51.067Z] ┌──────────────┐
+[2026-12-28T00:43:51.067Z] │ Scan Summary │
+[2026-12-28T00:43:51.067Z] └──────────────┘
+[2026-12-28T00:43:51.067Z] ✅ Scan completed successfully.
+[2026-12-28T00:43:51.067Z]  • Findings: 1 (1 blocking)
+[2026-12-28T00:43:51.067Z]  • Rules run: 196
+[2026-12-28T00:43:51.067Z]  • Targets scanned: 63
+[2026-12-28T00:43:51.067Z]  • Parsed lines: ~99.9%
+[2026-12-28T00:43:51.067Z]  • Scan skipped:
+[2026-12-28T00:43:51.067Z]    ◦ Matching --exclude patterns: 1
+[2026-12-28T00:43:51.067Z]  • Scan was limited to files tracked by git
+[2026-12-28T00:43:51.067Z]  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+[2026-12-28T00:43:51.067Z] Ran 196 rules on 63 files: 1 finding.
+[2026-12-28T00:43:51.067Z] SAST: 1 achado(s), 1 de severidade ERROR.
+[2026-12-28T00:43:51.067Z] Arquivos analisados: 63. Análises incompletas: 5.
+[2026-12-28T00:43:51.067Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.pg-sqli.pg-sqli
+[2026-12-28T00:43:51.067Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.tainted-html-string.tainted-html-string
+[2026-12-28T00:43:51.067Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js javascript.aws-lambda.security.vm-runincontext-injection.vm-runincontext-injection
+[2026-12-28T00:43:51.067Z]   [INCOMPLETA] EJR GAME - Dist/bundle/index-Cjqmxhkx.js ['PartialParsing', [{'path': 'EJR GAME - Dist/bundle/index-Cjqmxhkx.js', 'start': {'line': 15, 'col': 105914, 'offset': 0}, 'end': {'line': 15, 'col': 105920, 'offset': 6}}]]
+[2026-12-28T00:43:51.067Z]   [INCOMPLETA] infra/docker/Dockerfile ['PartialParsing', [{'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 17, 'offset': 0}, 'end': {'line': 7, 'col': 18, 'offset': 1}}, {'path': 'infra/docker/Dockerfile', 'start': {'line': 7, 'col': 37, 'offset': 0}, 'end': {'line': 7, 'col': 38, 'offset': 1}}]]
+[2026-12-28T00:43:51.067Z]   [ERROR] infra/docker/Dockerfile:10 dockerfile.security.last-user-is-root.last-user-is-root
+[Pipeline] }
+[2026-12-28T00:43:51.238Z] ERROR: script returned exit code 1
+[2026-12-28T00:43:51.239Z] Setting overall build result to FAILURE
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SCA (Trivy))
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-28T00:43:52.273Z] + bash scripts/sca.sh
+[2026-12-28T00:43:56.502Z] 2026-12-28T00:43:55Z	INFO	[vuln] Vulnerability scanning is enabled
+[2026-12-28T00:43:56.502Z] 2026-12-28T00:43:55Z	INFO	[misconfig] Misconfiguration scanning is enabled
+[2026-12-28T00:43:56.502Z] 2026-12-28T00:43:55Z	INFO	[checks-client] Using existing checks from cache	path="/root/.cache/trivy/policy/content"
+[2026-12-28T00:43:59.000Z] 2026-12-28T00:43:58Z	INFO	[secret] Secret scanning is enabled
+[2026-12-28T00:43:59.000Z] 2026-12-28T00:43:58Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+[2026-12-28T00:43:59.000Z] 2026-12-28T00:43:58Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+[2026-12-28T00:43:59.286Z] 2026-12-28T00:43:59Z	ERROR	[dockerfile scanner] Failed to parse file	file_path="infra/docker/Dockerfile.dockerignore" err="parse dockerfile instruction: parse instruction \"*\": unknown instruction: *"
+[2026-12-28T00:43:59.865Z] 2026-12-28T00:43:59Z	INFO	[terraform scanner] Scanning root module	file_path="infra/vercel"
+[2026-12-28T00:43:59.865Z] 2026-12-28T00:43:59Z	INFO	Number of language-specific files	num=0
+[2026-12-28T00:43:59.865Z] 2026-12-28T00:43:59Z	INFO	Detected config files	num=3
+[2026-12-28T00:44:05.238Z]
+[2026-12-28T00:44:05.238Z] Report Summary
+[2026-12-28T00:44:05.238Z]
+[2026-12-28T00:44:05.238Z] ┌─────────────────────────┬────────────┬─────────────────┬─────────┬───────────────────┐
+[2026-12-28T00:44:05.238Z] │         Target          │    Type    │ Vulnerabilities │ Secrets │ Misconfigurations │
+[2026-12-28T00:44:05.238Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T00:44:05.238Z] │ infra/docker/Dockerfile │ dockerfile │        -        │    -    │         1         │
+[2026-12-28T00:44:05.238Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T00:44:05.238Z] │ infra/vercel            │ terraform  │        -        │    -    │         0         │
+[2026-12-28T00:44:05.238Z] ├─────────────────────────┼────────────┼─────────────────┼─────────┼───────────────────┤
+[2026-12-28T00:44:05.238Z] │ jenkins/Dockerfile      │ dockerfile │        -        │    -    │         0         │
+[2026-12-28T00:44:05.238Z] └─────────────────────────┴────────────┴─────────────────┴─────────┴───────────────────┘
+[2026-12-28T00:44:05.238Z] Legend:
+[2026-12-28T00:44:05.238Z] - '-': Not scanned
+[2026-12-28T00:44:05.238Z] - '0': Clean (no security findings detected)
+[2026-12-28T00:44:05.238Z]
+[2026-12-28T00:44:05.238Z]
+[2026-12-28T00:44:05.238Z] infra/docker/Dockerfile (dockerfile)
+[2026-12-28T00:44:05.238Z] ====================================
+[2026-12-28T00:44:05.238Z] Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+[2026-12-28T00:44:05.238Z] Failures: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+[2026-12-28T00:44:05.238Z]
+[2026-12-28T00:44:05.238Z] DS-0002 (HIGH): Last USER command in Dockerfile should not be 'root'
+[2026-12-28T00:44:05.239Z] ════════════════════════════════════════
+[2026-12-28T00:44:05.239Z] Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+[2026-12-28T00:44:05.239Z]
+[2026-12-28T00:44:05.239Z] See https://avd.aquasec.com/misconfig/ds-0002
+[2026-12-28T00:44:05.239Z] ────────────────────────────────────────
+[2026-12-28T00:44:05.239Z]  infra/docker/Dockerfile:10
+[2026-12-28T00:44:05.239Z] ────────────────────────────────────────
+[2026-12-28T00:44:05.239Z]   10 [ USER root
+[2026-12-28T00:44:05.239Z] ────────────────────────────────────────
+[2026-12-28T00:44:05.239Z]
+[2026-12-28T00:44:05.239Z]
+[Pipeline] }
+[2026-12-28T00:44:05.466Z] ERROR: script returned exit code 1
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (DAST (ZAP))
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-28T00:44:06.374Z] + bash scripts/dast.sh basico
+[2026-12-28T00:44:07.308Z] Jogo em http://localhost:4173
+[2026-12-28T00:48:28.742Z] Using the Automation Framework
+[2026-12-28T00:48:28.743Z] Total of 184 URLs
+[2026-12-28T00:48:28.743Z] PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
+[2026-12-28T00:48:28.743Z] PASS: In Page Banner Information Leak [10009]
+[2026-12-28T00:48:28.743Z] PASS: Cookie No HttpOnly Flag [10010]
+[2026-12-28T00:48:28.743Z] PASS: Cookie Without Secure Flag [10011]
+[2026-12-28T00:48:28.743Z] PASS: Re-examine Cache-control Directives [10015]
+[2026-12-28T00:48:28.743Z] PASS: Cross-Domain JavaScript Source File Inclusion [10017]
+[2026-12-28T00:48:28.743Z] PASS: Content-Type Header Missing [10019]
+[2026-12-28T00:48:28.743Z] PASS: Anti-clickjacking Header [10020]
+[2026-12-28T00:48:28.743Z] PASS: X-Content-Type-Options Header Missing [10021]
+[2026-12-28T00:48:28.743Z] PASS: Information Disclosure - Debug Error Messages [10023]
+[2026-12-28T00:48:28.743Z] PASS: Information Disclosure - Sensitive Information in URL [10024]
+[2026-12-28T00:48:28.743Z] PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
+[2026-12-28T00:48:28.743Z] PASS: HTTP Parameter Override [10026]
+[2026-12-28T00:48:28.743Z] PASS: Information Disclosure - Suspicious Comments [10027]
+[2026-12-28T00:48:28.744Z] PASS: Off-site Redirect [10028]
+[2026-12-28T00:48:28.744Z] PASS: Cookie Poisoning [10029]
+[2026-12-28T00:48:28.744Z] PASS: User Controllable Charset [10030]
+[2026-12-28T00:48:28.744Z] PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
+[2026-12-28T00:48:28.744Z] PASS: Viewstate [10032]
+[2026-12-28T00:48:28.744Z] PASS: Directory Browsing [10033]
+[2026-12-28T00:48:28.744Z] PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
+[2026-12-28T00:48:28.744Z] PASS: Strict-Transport-Security Header [10035]
+[2026-12-28T00:48:28.744Z] PASS: HTTP Server Response Header [10036]
+[2026-12-28T00:48:28.744Z] PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
+[2026-12-28T00:48:28.744Z] PASS: Content Security Policy (CSP) Header Not Set [10038]
+[2026-12-28T00:48:28.744Z] PASS: X-Backend-Server Header Information Leak [10039]
+[2026-12-28T00:48:28.744Z] PASS: Secure Pages Include Mixed Content [10040]
+[2026-12-28T00:48:28.744Z] PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
+[2026-12-28T00:48:28.744Z] PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
+[2026-12-28T00:48:28.744Z] PASS: User Controllable JavaScript Event (XSS) [10043]
+[2026-12-28T00:48:28.744Z] PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
+[2026-12-28T00:48:28.744Z] PASS: Retrieved from Cache [10050]
+[2026-12-28T00:48:28.744Z] PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
+[2026-12-28T00:48:28.744Z] PASS: Cookie without SameSite Attribute [10054]
+[2026-12-28T00:48:28.744Z] PASS: X-Debug-Token Information Leak [10056]
+[2026-12-28T00:48:28.744Z] PASS: Username Hash Found [10057]
+[2026-12-28T00:48:28.744Z] PASS: X-AspNet-Version Response Header [10061]
+[2026-12-28T00:48:28.744Z] PASS: PII Disclosure [10062]
+[2026-12-28T00:48:28.744Z] PASS: Permissions Policy Header Not Set [10063]
+[2026-12-28T00:48:28.744Z] PASS: Timestamp Disclosure [10096]
+[2026-12-28T00:48:28.744Z] PASS: Hash Disclosure [10097]
+[2026-12-28T00:48:28.744Z] PASS: Cross-Domain Misconfiguration [10098]
+[2026-12-28T00:48:28.744Z] PASS: Source Code Disclosure [10099]
+[2026-12-28T00:48:28.744Z] PASS: Weak Authentication Method [10105]
+[2026-12-28T00:48:28.744Z] PASS: Reverse Tabnabbing [10108]
+[2026-12-28T00:48:28.744Z] PASS: Dangerous JS Functions [10110]
+[2026-12-28T00:48:28.744Z] PASS: Authentication Request Identified [10111]
+[2026-12-28T00:48:28.744Z] PASS: Session Management Response Identified [10112]
+[2026-12-28T00:48:28.744Z] PASS: Verification Request Identified [10113]
+[2026-12-28T00:48:28.744Z] PASS: Script Served From Malicious Domain (polyfill) [10115]
+[2026-12-28T00:48:28.744Z] PASS: ZAP is Out of Date [10116]
+[2026-12-28T00:48:28.744Z] PASS: Absence of Anti-CSRF Tokens [10202]
+[2026-12-28T00:48:28.744Z] PASS: Private IP Disclosure [2]
+[2026-12-28T00:48:28.744Z] PASS: Server Side Technology Version with Known Vulnerabilities [20020]
+[2026-12-28T00:48:28.744Z] PASS: Session ID in URL Rewrite [3]
+[2026-12-28T00:48:28.744Z] PASS: Script Passive Scan Rules [50001]
+[2026-12-28T00:48:28.744Z] PASS: Stats Passive Scan Rule [50003]
+[2026-12-28T00:48:28.744Z] PASS: Insecure JSF ViewState [90001]
+[2026-12-28T00:48:28.744Z] PASS: Java Serialization Object [90002]
+[2026-12-28T00:48:28.744Z] PASS: Sub Resource Integrity Attribute Missing [90003]
+[2026-12-28T00:48:28.745Z] PASS: Insufficient Site Isolation Against Spectre Vulnerability [90004]
+[2026-12-28T00:48:28.745Z] PASS: Charset Mismatch [90011]
+[2026-12-28T00:48:28.745Z] PASS: Application Error Disclosure [90022]
+[2026-12-28T00:48:28.745Z] PASS: WSDL File Detection [90030]
+[2026-12-28T00:48:28.745Z] PASS: Loosely Scoped Cookie [90033]
+[2026-12-28T00:48:28.745Z] WARN-NEW: Storable and Cacheable Content [10049] x 7
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/robots.txt (404 Not Found)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/sitemap.xml (404 Not Found)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/assets/ui/rewards/badge_primeira_faisca.png (200 OK)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/bundle/react-Cb4AM5Ez.js (200 OK)
+[2026-12-28T00:48:28.745Z] WARN-NEW: CSP: style-src unsafe-inline [10055] x 2
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/index.html (200 OK)
+[2026-12-28T00:48:28.745Z] WARN-NEW: Modern Web Application [10109] x 2
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/ (200 OK)
+[2026-12-28T00:48:28.745Z] 	http://127.0.0.1:4173/index.html (200 OK)
+[2026-12-28T00:48:28.745Z] FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 3	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 65
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Relatório)
+[Pipeline] sh
+[2026-12-28T00:48:37.010Z] + node scripts/relatorio.mjs
+[2026-12-28T00:48:37.011Z] # Relatório da pipeline
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] - Execução: jenkins-pi-ejr-robotica-feature%2Fteste-bloqueio-1
+[2026-12-28T00:48:37.011Z] - Branch: feature/teste-bloqueio
+[2026-12-28T00:48:37.011Z] - Commit: c16d7eb2ac358bfb78eb71b902f5874a7414e60a
+[2026-12-28T00:48:37.011Z] - Data: 2026-12-28T00:48:36.944Z
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] | Verificação | Ferramenta | Situação | Resultado |
+[2026-12-28T00:48:37.011Z] |---|---|---|---|
+[2026-12-28T00:48:37.011Z] | Testes | node --test | APROVADO | 11 teste(s), 0 falha(s) |
+[2026-12-28T00:48:37.011Z] | SAST | Semgrep | REPROVADO | 1 achado(s), 1 ERROR; 63 arquivos; 5 análise(s) incompleta(s) |
+[2026-12-28T00:48:37.011Z] | SCA | Trivy | REPROVADO | 1 achado(s) HIGH ou CRITICAL |
+[2026-12-28T00:48:37.011Z] | DAST | ZAP | APROVADO | 5 alerta(s), 0 de regra que reprova |
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] ## Achados: SAST
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] | Gravidade | Regra | Onde ou o quê |
+[2026-12-28T00:48:37.011Z] |---|---|---|
+[2026-12-28T00:48:37.011Z] | ERROR | last-user-is-root | infra/docker/Dockerfile:10 |
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] ## Achados: SCA
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] | Gravidade | Regra | Onde ou o quê |
+[2026-12-28T00:48:37.011Z] |---|---|---|
+[2026-12-28T00:48:37.011Z] | HIGH | DS-0002 | infra/docker/Dockerfile: Image user should not be 'root' |
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] ## Achados: DAST
+[2026-12-28T00:48:37.011Z]
+[2026-12-28T00:48:37.011Z] | Gravidade | Regra | Onde ou o quê |
+[2026-12-28T00:48:37.011Z] |---|---|---|
+[2026-12-28T00:48:37.011Z] | Medium (High) | 10055 | CSP: style-src unsafe-inline (2x) |
+[2026-12-28T00:48:37.011Z] | Informational (High) | 120000 | Information Disclosure - Information in Browser localStorage (1x) |
+[2026-12-28T00:48:37.011Z] | Informational (Medium) | 10109 | Modern Web Application (2x) |
+[2026-12-28T00:48:37.011Z] | Informational (Medium) | 10049 | Storable and Cacheable Content (2x) |
+[2026-12-28T00:48:37.011Z] | Informational (Medium) | 10049 | Storable but Non-Cacheable Content (5x) |
+[2026-12-28T00:48:37.011Z]
+Post stage
+[Pipeline] archiveArtifacts
+[2026-12-28T00:48:37.920Z] Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: FAILURE
