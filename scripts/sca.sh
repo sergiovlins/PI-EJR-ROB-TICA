@@ -16,6 +16,7 @@ docker run --rm "${PROJETO[@]}" "${MONTAGEM[@]}" -v ejr-trivy-cache:/root/.cache
 # O mesmo resultado em tabela; é este comando que reprova.
 STATUS=0
 docker run --rm "${MONTAGEM[@]}" "$IMAGEM_TRIVY" convert \
+  --scanners vuln,secret,misconfig \
   --format table --exit-code 1 --output /r/sca.txt /r/sca.json || STATUS=$?
 cat relatorios/sca.txt
 exit "$STATUS"
