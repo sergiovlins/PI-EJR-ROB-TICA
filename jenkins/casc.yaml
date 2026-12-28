@@ -1,4 +1,4 @@
-# Configuração do Jenkins como código: nada é criado à mão na interface.
+# Configuração do Jenkins como código. O job está em job.groovy.
 jenkins:
   systemMessage: "PI EJR Robótica: pipeline DevSecOps"
   numExecutors: 1
@@ -14,19 +14,3 @@ jenkins:
 unclassified:
   location:
     url: http://localhost:8080/
-jobs:
-  - script: |
-      multibranchPipelineJob('pi-ejr-robotica') {
-        displayName('PI EJR Robótica')
-        description('Executa o Jenkinsfile de cada branch do repositório do PI.')
-        branchSources {
-          git {
-            id('pi-ejr-robotica')
-            remote('${REPOSITORIO}')
-            includes('main develop feature/* release/* hotfix/*')
-          }
-        }
-        triggers {
-          periodicFolderTrigger { interval('15m') }
-        }
-      }

@@ -9,6 +9,7 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 COPY casc.yaml /usr/share/jenkins/casc.yaml
+COPY job.groovy /usr/share/jenkins/ref/init.groovy.d/job.groovy.override
 ENV CASC_JENKINS_CONFIG=/usr/share/jenkins/casc.yaml \
     JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Duser.timezone=America/Sao_Paulo"
 USER jenkins
