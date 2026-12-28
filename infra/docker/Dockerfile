@@ -1,4 +1,5 @@
 # Imagem do jogo já compilado, servido com os cabeçalhos do vercel.json.
+# Fica fora da raiz para a Vercel não tentar publicar o projeto como contêiner.
 FROM node:24.24-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 WORKDIR /app
 COPY vercel.json package.json ./

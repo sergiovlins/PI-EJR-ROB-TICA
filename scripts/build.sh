@@ -4,7 +4,7 @@
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
 
 IMAGEM=ejr-jogo:verificacao
-docker build -t "$IMAGEM" .
+docker build -f infra/docker/Dockerfile -t "$IMAGEM" .
 
 CONTEINER="$(docker run -d --rm --health-interval 1s "$IMAGEM")"
 trap 'docker stop -t 1 "$CONTEINER" >/dev/null' EXIT
