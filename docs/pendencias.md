@@ -1,6 +1,6 @@
 # Pendências
 
-Itens previstos na proposta de arquitetura que ainda não existem neste repositório.
+Itens previstos na [proposta de arquitetura](arquitetura/README.md) que ainda não existem neste repositório.
 
 | Item | Por que ainda não existe | O que destrava |
 |---|---|---|
